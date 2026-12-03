@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a0d07">
 <title>ADDICTIVE AI SLOP — small-batch machine-made time sinks</title>
-<meta name="description" content="A tiny arcade of browser games generated end to end by a language model. Five playable cans on the shelf, more fermenting in the vat. No accounts, no tracking, no thoughts.">
+<meta name="description" content="A tiny arcade of browser games generated end to end by a language model. Six playable cans on the shelf, more fermenting in the vat. No accounts, no tracking, no thoughts.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bungee/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk/700.css">
@@ -46,9 +46,9 @@ section{scroll-margin-top:calc(var(--nav) + 18px)}
   radial-gradient(40% 38% at 84% 22%,rgba(255,45,111,.14),transparent 64%),
   radial-gradient(52% 44% at 62% 88%,rgba(45,225,255,.10),transparent 66%)}
 .m-games{background:
-  radial-gradient(44% 40% at 78% 18%,rgba(255,45,111,.17),transparent 62%),
+  radial-gradient(44% 40% at 78% 18%,rgba(255,45,111,.16),transparent 62%),
   radial-gradient(46% 42% at 12% 74%,rgba(184,255,46,.14),transparent 64%),
-  radial-gradient(40% 36% at 46% 44%,rgba(23,201,192,.13),transparent 66%)}
+  radial-gradient(40% 36% at 46% 44%,rgba(240,192,74,.13),transparent 66%)}
 .m-vat{background:
   radial-gradient(50% 44% at 24% 26%,rgba(184,255,46,.20),transparent 62%),
   radial-gradient(42% 40% at 82% 70%,rgba(255,176,32,.13),transparent 64%)}
@@ -63,7 +63,7 @@ body[data-zone="games"] .m-games,body[data-zone="vat"] .m-vat,body[data-zone="ab
 .blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.30;will-change:transform}
 .blob.a{width:44vw;height:44vw;left:-10vw;top:6vh;background:radial-gradient(circle,var(--slop),transparent 68%)}
 .blob.b{width:36vw;height:36vw;right:-8vw;top:34vh;background:radial-gradient(circle,var(--hot),transparent 68%)}
-.blob.c{width:30vw;height:30vw;left:38vw;top:170vh;background:radial-gradient(circle,var(--volt),transparent 68%)}
+.blob.c{width:30vw;height:30vw;left:38vw;top:190vh;background:radial-gradient(circle,var(--volt),transparent 68%)}
 .gridlines{position:absolute;inset:0;opacity:.5;
   background-image:linear-gradient(rgba(184,255,46,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(184,255,46,.045) 1px,transparent 1px);
   background-size:64px 64px;-webkit-mask-image:radial-gradient(120% 90% at 50% 20%,#000 30%,transparent 88%);mask-image:radial-gradient(120% 90% at 50% 20%,#000 30%,transparent 88%)}
@@ -394,7 +394,7 @@ noscript a{color:var(--slop)}
       <circle cx="22" cy="10" r="3" fill="#2de1ff"/>
       <path d="M5 18c3-3 6 1 9-1s6 2 9-1" stroke="#b8ff2e" stroke-width="1.6"/>
     </svg>
-    <span><b>AI SLOP</b><s>ADDICTIVE · BATCH 005</s></span>
+    <span><b>AI SLOP</b><s>ADDICTIVE · BATCH 006</s></span>
   </a>
   <nav class="links" aria-label="Sections">
     <a href="#games" data-nav="games">SHELF</a>
@@ -419,13 +419,13 @@ noscript a{color:var(--slop)}
 </div>
 
 <noscript><div class="ns"><b>JavaScript is off.</b> The cans still open, they just don't fizz:
-  <p><a href="skyward.html">→ SKYWARD</a><br><a href="inkfall.html">→ INKFALL</a><br><a href="undercroft.html">→ UNDERCROFT</a><br><a href="via-dolorosa.html">→ VIA DOLOROSA</a><br><a href="chez-wobble.html">→ CHEZ WOBBLE</a></p></div></noscript>
+  <p><a href="skyward.html">→ SKYWARD</a><br><a href="inkfall.html">→ INKFALL</a><br><a href="undercroft.html">→ UNDERCROFT</a><br><a href="via-dolorosa.html">→ VIA DOLOROSA</a><br><a href="chez-wobble.html">→ CHEZ WOBBLE</a><br><a href="tracework.html">→ TRACEWORK</a></p></div></noscript>
 
 <main>
 <section id="top" class="hero">
   <div class="wrap hero-grid">
     <div>
-      <div class="kicker" data-reveal style="--i:0"><i></i>BATCH №005 · UNATTENDED SINCE 2026 · 0% HUMAN OVERSIGHT</div>
+      <div class="kicker" data-reveal style="--i:0"><i></i>BATCH №006 · UNATTENDED SINCE 2026 · 0% HUMAN OVERSIGHT</div>
       <h1 class="bigtitle" data-reveal style="--i:1"><span class="l1">ADDICTIVE</span><span class="l2">AI SLOP<span class="tm">™</span></span></h1>
       <div class="hero-rule hazard" data-reveal style="--i:2"></div>
       <p class="lede" data-reveal style="--i:3">Small-batch browser games, generated end to end by a language model that has never played a game, felt joy, or owned a thumb. They are, <b>annoyingly</b>, quite fun. Pick a can off the shelf, lose twenty minutes, and come back when the next batch finishes <span class="hl">fermenting</span>.</p>
@@ -434,7 +434,7 @@ noscript a{color:var(--slop)}
         <button class="btn ghost" id="random2">SURPRISE ME <kbd>R</kbd></button>
       </div>
       <div class="chips" data-reveal style="--i:5">
-        <span class="chip"><b id="chipCount">5</b> PLAYABLE</span>
+        <span class="chip"><b id="chipCount">6</b> PLAYABLE</span>
         <span class="chip hot"><b>0</b> ORIGINAL IDEAS</span>
         <span class="chip volt"><b>∞</b> ONE MORE GO</span>
         <span class="chip amber"><b>0</b> TRACKERS</span>
@@ -442,7 +442,7 @@ noscript a{color:var(--slop)}
       </div>
     </div>
     <aside class="vat-card" data-reveal style="--i:3">
-      <div class="vat-head"><span>LIVE VAT №005</span><em id="vatState">FERMENTING</em></div>
+      <div class="vat-head"><span>LIVE VAT №006</span><em id="vatState">FERMENTING</em></div>
       <div class="vat-window"><canvas id="vatCanvas" data-preview="vat"></canvas><div class="vat-glass"></div><div class="vat-label">SLOP<br>CONCENTRATE<br>DO NOT DRINK</div></div>
       <div class="gauges">
         <div class="gauge g1"><u><span>DOPAMINE YIELD</span><b id="gv1">94%</b></u><div class="gtrack"><i class="gfill" id="gf1"></i></div></div>
@@ -450,7 +450,7 @@ noscript a{color:var(--slop)}
         <div class="gauge g3"><u><span>ORIGINALITY</span><b id="gv3">3%</b></u><div class="gtrack"><i class="gfill" id="gf3"></i></div></div>
       </div>
       <button class="lever" id="lever"><span>PULL FOR RANDOM SLOP</span><i>↯</i></button>
-      <div class="vat-foot">BATCH 005 · pH 3.1 · SERVED AT ROOM TEMPERATURE · MAY CONTAIN TRACES OF TASTE</div>
+      <div class="vat-foot">BATCH 006 · pH 3.1 · SERVED AT ROOM TEMPERATURE · MAY CONTAIN TRACES OF TASTE</div>
     </aside>
   </div>
 </section>
@@ -463,9 +463,9 @@ noscript a{color:var(--slop)}
       <div>
         <div class="sec-num">01 / ON THE SHELF</div>
         <h2 class="sec-title">PICK A <em>CAN</em></h2>
-        <p class="sec-sub">Five finished products, all free, all playable in a browser tab, all engineered by something that cannot want things. Every label below is running that game's own renderer, live.</p>
+        <p class="sec-sub">Six finished products, all free, all playable in a browser tab, all engineered by something that cannot want things. Every label below is running that game's own renderer, live.</p>
       </div>
-      <div class="kicker"><i></i><span id="shelfCount">05 PRODUCTS IN STOCK</span></div>
+      <div class="kicker"><i></i><span id="shelfCount">06 PRODUCTS IN STOCK</span></div>
     </div>
     <div class="shelf" id="shelf"></div>
   </div>
@@ -506,7 +506,7 @@ noscript a{color:var(--slop)}
     <div class="about-grid">
       <div class="sticky manifesto" data-reveal>
         <p><b>Slop</b> is what people call things a model made. It is usually a fair description. This site leans into it: no artisanal hand-craft, no design studio, no eight-week discovery phase — just a prompt, a canvas, and an unreasonable number of nested loops.</p>
-        <p>The joke is that the slop is <b>genuinely playable</b>. All five cans on the shelf have real win states, real loss states, real difficulty curves and real sound design. You can finish a run. You can lose one. You will probably start another.</p>
+        <p>The joke is that the slop is <b>genuinely playable</b>. All six cans on the shelf have real win states, real loss states, real difficulty curves and real sound design. You can finish a run. You can lose one. You will probably start another.</p>
         <p>Everything here is a single HTML file with no build step and no dependencies. The shelf itself is data-driven: one array entry adds a game, one registry call adds its live preview. View source, steal a loop, ship your own batch.</p>
         <div class="label">
           <h4>NUTRITION FACTS</h4>
@@ -538,7 +538,7 @@ noscript a{color:var(--slop)}
           <article class="step" data-reveal style="--i:3"><div class="n">04</div><div><h4>SHIP &amp; REPEAT</h4><p>One file per game, one page to hold them, pushed to GitHub Pages in under a minute. The next batch is already fermenting. This is the whole business model and it earns nothing.</p></div><span class="stamp fail">NO REVENUE</span></article>
         </div>
         <div class="qc" data-reveal>
-          <h4>QUALITY CONTROL · BATCH 005</h4>
+          <h4>QUALITY CONTROL · BATCH 006</h4>
           <div class="qcrow"><span>Does it open in a browser?</span><span class="dots"></span><em class="pass">PASS</em></div>
           <div class="qcrow"><span>Is any of it original?</span><span class="dots"></span><em class="fail">FAIL</em></div>
           <div class="qcrow"><span>Is it, despite everything, fun?</span><span class="dots"></span><em class="mixed">ANNOYINGLY YES</em></div>
@@ -630,12 +630,19 @@ var GAMES=[
    stats:{DOPAMINE:90,SKILL:96,REGRET:88},
    meta:["WASD + SPACE","DASH & WALL-JUMP","GHOST REPLAY","BLOOD MURAL"]},
   {id:"chez-wobble",title:"CHEZ WOBBLE",href:"chez-wobble.html",preview:"wobble",key:"5",
-   kind:"BALANCE PHYSICS · 6 COURSES · ONE TRAY",badge:"JUST SHIPPED",
+   kind:"BALANCE PHYSICS · 6 COURSES · ONE TRAY",badge:"MOST STUPID",
    line:"Eight courses stacked to the ceiling, including a live goose. Every footfall shakes the tray, so walking fast ruins it — but the soup is getting cold, so crawling ruins it too.",
    acc:"#17c9c0",acc2:"#ff5a5f",shadow:"rgba(23,201,192,.24)",
    flav:["#17c9c0","#ff5a5f","#ffc93c","#9be564"],
    stats:{DOPAMINE:76,SKILL:94,REGRET:71},
-   meta:["2 KEYS + STEADY","MOST STUPID","8-ITEM STACK","SAD TROMBONE"]}
+   meta:["2 KEYS + STEADY","6 COURSES","8-ITEM STACK","SAD TROMBONE"]},
+  {id:"tracework",title:"TRACEWORK",href:"tracework.html",preview:"tracework",key:"6",
+   kind:"SEEDED RNG · LAYOUT PUZZLE · EDGE MATCHING",badge:"JUST SHIPPED",
+   line:"A randomly fabricated tray of copper tiles. Every touching edge must match exactly. Route the nets, clear the tray, then blame the seed and roll another.",
+   acc:"#f0c04a",acc2:"#3fe0e8",shadow:"rgba(240,192,74,.22)",
+   flav:["#f0c04a","#3fe0e8","#ff5fa8","#a8e83c"],
+   stats:{DOPAMINE:72,SKILL:88,REGRET:34},
+   meta:["MOUSE / TAP","SEED REPLAY","3 SETTINGS","CLEAR THE TRAY"]}
 ];
 var FERMENTING=[
   {n:"SNAKE OIL",d:"Snake, but you are selling the snake. Every apple is a lead. Every lead is a quarter.",p:63,s:"FERMENTING",c:"#b8ff2e"},
@@ -646,11 +653,11 @@ var FERMENTING=[
 var FAQ=[
   {q:"Is this actually AI-generated?",a:"Yes — art direction, code, wave design, sound engine and this very sentence. A human typed a short brief, clicked a few things, and took the credit. That is the whole pipeline, and it is the joke the site is named after."},
   {q:"Why call your own work slop?",a:"Because it is funnier than calling it a studio. Slop implies volume, speed and no discernible craft. Two of those are true. The third is arguable, which is exactly the tension this page is built on."},
-  {q:"Are the tile previews videos?",a:"No. Every label on the shelf is a live canvas running a miniature of that game's own renderer — the same isometric maths, the same risograph paper, the same torch falloff and line-of-sight, the same spike geometry and accumulating blood, the same tray physics. They pause when scrolled out of view and all share one animation loop."},
-  {q:"How do I add a game to the shelf?",a:"Two calls, and the tile, footer link, source link, product count, keyboard shortcut and random dispenser all update themselves. Register a preview first if you want one, then add the game.<pre><i>// 1. optional: a live preview, same contract as every other tile</i>\nSLOP.registerPreview(<b>\"snake-oil\"</b>, {\n  init: function(s){ <i>// runs on create AND on every resize</i>\n    s.state = { t: 0 };      <i>// s.ctx, s.w, s.h are ready</i>\n  },\n  draw: function(s, dt){    <i>// one frame, only while visible</i>\n    s.ctx.fillStyle = <b>\"#10160a\"</b>;\n    s.ctx.fillRect(0, 0, s.w, s.h);\n  }\n});\n\n<i>// 2. the can itself</i>\nSLOP.addGame({\n  id: <b>\"snake-oil\"</b>, title: <b>\"SNAKE OIL\"</b>, href: <b>\"snake-oil.html\"</b>,\n  preview: <b>\"snake-oil\"</b>, key: <b>\"6\"</b>, badge: <b>\"NEW BATCH\"</b>,\n  kind: <b>\"ARCADE · ONE BUTTON\"</b>,\n  line: <b>\"One sentence that sells the whole thing.\"</b>,\n  acc: <b>\"#ffb020\"</b>, acc2: <b>\"#ff2d6f\"</b>, shadow: <b>\"rgba(255,176,32,.22)\"</b>,\n  flav: [<b>\"#ffb020\"</b>,<b>\"#ff2d6f\"</b>,<b>\"#2de1ff\"</b>,<b>\"#b8ff2e\"</b>],\n  stats: { DOPAMINE: 70, SKILL: 55, REGRET: 80 },\n  meta: [<b>\"1 BUTTON\"</b>,<b>\"~2 MIN RUNS\"</b>]\n});</pre>Omit <code>preview</code> (or point it at an unregistered id) and the tile falls back to the built-in <code>none</code> label. Registered ids: <code>skyward</code>, <code>inkfall</code>, <code>undercroft</code>, <code>via</code>, <code>wobble</code>, <code>vat</code>, <code>none</code>. Odd product counts automatically promote the newest can to a full-width feature tile, so the grid never leaves a hole."},
+  {q:"Are the tile previews videos?",a:"No. Every label on the shelf is a live canvas running a miniature of that game's own renderer — the same isometric maths, the same risograph paper, the same torch falloff and line-of-sight, the same spike geometry and accumulating blood, the same tray physics, and the same seeded copper generator with a pick-and-place head solving it. They pause when scrolled out of view and all share one animation loop."},
+  {q:"How do I add a game to the shelf?",a:"Two calls, and the tile, footer link, source link, product count, keyboard shortcut and random dispenser all update themselves. Register a preview first if you want one, then add the game.<pre><i>// 1. optional: a live preview, same contract as every other tile</i>\nSLOP.registerPreview(<b>\"snake-oil\"</b>, {\n  init: function(s){ <i>// runs on create AND on every resize</i>\n    s.state = { t: 0 };      <i>// s.ctx, s.w, s.h are ready</i>\n  },\n  draw: function(s, dt){    <i>// one frame, only while visible</i>\n    s.ctx.fillStyle = <b>\"#10160a\"</b>;\n    s.ctx.fillRect(0, 0, s.w, s.h);\n  }\n});\n\n<i>// 2. the can itself</i>\nSLOP.addGame({\n  id: <b>\"snake-oil\"</b>, title: <b>\"SNAKE OIL\"</b>, href: <b>\"snake-oil.html\"</b>,\n  preview: <b>\"snake-oil\"</b>, key: <b>\"7\"</b>, badge: <b>\"NEW BATCH\"</b>,\n  kind: <b>\"ARCADE · ONE BUTTON\"</b>,\n  line: <b>\"One sentence that sells the whole thing.\"</b>,\n  acc: <b>\"#ffb020\"</b>, acc2: <b>\"#ff2d6f\"</b>, shadow: <b>\"rgba(255,176,32,.22)\"</b>,\n  flav: [<b>\"#ffb020\"</b>,<b>\"#ff2d6f\"</b>,<b>\"#2de1ff\"</b>,<b>\"#b8ff2e\"</b>],\n  stats: { DOPAMINE: 70, SKILL: 55, REGRET: 80 },\n  meta: [<b>\"1 BUTTON\"</b>,<b>\"~2 MIN RUNS\"</b>]\n});</pre>Omit <code>preview</code> (or point it at an unregistered id) and the tile falls back to the built-in <code>none</code> label. Registered ids: <code>skyward</code>, <code>inkfall</code>, <code>undercroft</code>, <code>via</code>, <code>wobble</code>, <code>tracework</code>, <code>vat</code>, <code>none</code>. Odd product counts automatically promote the newest can to a full-width feature tile, so the grid never leaves a hole."},
   {q:"Are you tracking me?",a:"No analytics, no cookies, no accounts, no network calls except the font files. The games keep a personal best and a sound preference in <code>localStorage</code>, and this page keeps your flavour requests there too. Clear your site data and it is all gone."},
   {q:"Can I take these games?",a:"Please do. Every game is one self-contained HTML file with no build step and no dependencies. Save it, rename it, gut it, ship it. Attribution is appreciated and entirely optional."},
-  {q:"A game will not open. What now?",a:"Links are plain relative paths, so each file must sit beside <code>index.html</code> with the exact lowercase name — <code>skyward.html</code>, <code>inkfall.html</code>, <code>undercroft.html</code>, <code>via-dolorosa.html</code>, <code>chez-wobble.html</code>. On GitHub Pages, wait a minute after pushing and hard-refresh. Fonts come from a CDN, so offline the type falls back but the games still run."}
+  {q:"A game will not open. What now?",a:"Links are plain relative paths, so each file must sit beside <code>index.html</code> with the exact lowercase name — <code>skyward.html</code>, <code>inkfall.html</code>, <code>undercroft.html</code>, <code>via-dolorosa.html</code>, <code>chez-wobble.html</code>, <code>tracework.html</code>. On GitHub Pages, wait a minute after pushing and hard-refresh. Fonts come from a CDN, so offline the type falls back but the games still run."}
 ];
 
 /* ================= sound ================= */
@@ -1287,7 +1294,6 @@ registerPreview("wobble",{
       if(q.y>floorY+3*u){q.y=floorY+3*u;q.vy*=-.3;q.vx*=.6;}
     }
     if(v.flash>0)v.flash=Math.max(0,v.flash-dt*2.2);
-
     var g=c.createLinearGradient(0,0,0,floorY);
     g.addColorStop(0,"#1fb5ad");g.addColorStop(.62,"#17c9c0");g.addColorStop(1,"#0e8f89");
     c.fillStyle=g;c.fillRect(0,0,w,h);
@@ -1334,7 +1340,6 @@ registerPreview("wobble",{
     c.beginPath();c.arc(tx+16.5*u,floorY-56*u,1.3*u,0,TAU);c.fill();
     c.beginPath();c.arc(tx+21.5*u,floorY-56*u,1.3*u,0,TAU);c.fill();
     c.fillRect(tx+15*u,floorY-52*u,8*u,1.6*u);
-
     var bx=w*.5+v.x*ppm;
     var bob=Math.abs(Math.sin(v.walk))*Math.min(3*u,Math.abs(v.vx)*1.2*u);
     c.fillStyle="rgba(24,7,34,.26)";
@@ -1363,7 +1368,6 @@ registerPreview("wobble",{
     c.strokeStyle="#f0d9b8";c.lineWidth=4*u;c.lineCap="round";
     c.beginPath();c.moveTo(5*u,-wh*.76);c.lineTo(1*u,-wh*1.2);c.stroke();
     c.restore();
-
     var px=bx,py=floorY-wh-bob;
     c.fillStyle="#ffc93c";c.beginPath();c.ellipse(px,py,15*u,3.6*u,0,0,TAU);c.fill();
     c.strokeStyle="#180722";c.lineWidth=2*u;c.stroke();
@@ -1395,6 +1399,345 @@ registerPreview("wobble",{
     if(v.flash>.003){c.save();c.globalAlpha=Math.min(.5,v.flash);c.fillStyle=v.flashCol;c.fillRect(0,0,w,h);c.restore();}
     c.fillStyle="rgba(24,7,34,.55)";c.font='700 '+Math.max(7,8*u)+'px "Space Mono", monospace';
     c.fillText("CHEZ WOBBLE · TABLE 9",10*u,h-8*u);
+  }
+});
+
+/* ---------- preview: TRACEWORK ---------- */
+var TWNET=["","#f0c04a","#3fe0e8","#ff5fa8","#a8e83c"];
+var TWDIR=[[0,-1],[1,0],[0,1],[-1,0]];
+var TWN=7, TWOFF=[[0,-.055],[.055,0],[0,.055],[-.055,0]];
+function twRng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function twRot(e,r){return [e[(0-r+4)%4],e[(1-r+4)%4],e[(2-r+4)%4],e[(3-r+4)%4]];}
+function twKey(x,y,c){return (y*TWN+x)*8+c;}
+function twFind(u,k){while(u.p[k]!==k){u.p[k]=u.p[u.p[k]];k=u.p[k];}return k;}
+function twGen(seed){
+  var rng=twRng(seed),board={},tiles=[],cx=3,cy=3,guard=0;
+  function re(pref){
+    if(rng()<.44) return 0;
+    if(pref.length&&rng()<.45) return pref[(rng()*pref.length)|0];
+    return 1+((rng()*4)|0);
+  }
+  var se=[re([]),re([]),re([]),re([])];
+  var nz=se.filter(function(v){return v;});
+  var sp=(nz.length&&rng()<.34)?nz[(rng()*nz.length)|0]:0;
+  board[cx+","+cy]={e:se,pad:sp};
+  while(tiles.length<16&&guard++<3000){
+    var fr={},list=[];
+    for(var k in board){
+      var p=k.split(","),x=+p[0],y=+p[1];
+      for(var i=0;i<4;i++){
+        var nx=x+TWDIR[i][0],ny=y+TWDIR[i][1],nk=nx+","+ny;
+        if(board[nk]||nx<0||ny<0||nx>=TWN||ny>=TWN||fr[nk])continue;
+        fr[nk]=1;list.push([nx,ny]);
+      }
+    }
+    if(!list.length)break;
+    var cell=list[(rng()*list.length)|0],x2=cell[0],y2=cell[1],e=[0,0,0,0];
+    for(var j=0;j<4;j++){
+      var nb=board[(x2+TWDIR[j][0])+","+(y2+TWDIR[j][1])];
+      if(nb) e[j]=nb.e[(j+2)%4];
+    }
+    var pref=e.filter(function(v){return v;});
+    for(var m=0;m<4;m++) if(!board[(x2+TWDIR[m][0])+","+(y2+TWDIR[m][1])]) e[m]=re(pref);
+    var nz2=e.filter(function(v){return v;});
+    var pad=(nz2.length&&rng()<.34)?nz2[(rng()*nz2.length)|0]:0;
+    board[x2+","+y2]={e:e.slice(),pad:pad};
+    tiles.push({e:e.slice(),pad:pad});
+  }
+  for(var s2=tiles.length-1;s2>0;s2--){var j2=(rng()*(s2+1))|0,t=tiles[s2];tiles[s2]=tiles[j2];tiles[j2]=t;}
+  return {tiles:tiles,seedTile:{e:se,pad:sp},cx:cx,cy:cy};
+}
+function twCheck(board,x,y,e){
+  if(x<0||y<0||x>=TWN||y>=TWN||board[x+","+y]) return null;
+  var n=0,tr=0,bl=0;
+  for(var i=0;i<4;i++){
+    var nb=board[(x+TWDIR[i][0])+","+(y+TWDIR[i][1])];
+    if(!nb) continue;
+    if(e[i]!==nb.e[(i+2)%4]) return null;
+    n++; if(e[i]) tr++; else bl++;
+  }
+  if(n===0) return null;
+  return {n:n,tr:tr,bl:bl};
+}
+function twFrontier(board){
+  var fr={},list=[];
+  for(var k in board){
+    var p=k.split(","),x=+p[0],y=+p[1];
+    for(var i=0;i<4;i++){
+      var nx=x+TWDIR[i][0],ny=y+TWDIR[i][1],nk=nx+","+ny;
+      if(board[nk]||nx<0||ny<0||nx>=TWN||ny>=TWN||fr[nk])continue;
+      fr[nk]=1;list.push([nx,ny]);
+    }
+  }
+  return list;
+}
+function twUfAdd(st,x,y,t){
+  var u=st.uf,seen={},i;
+  for(i=0;i<4;i++){
+    var c=t.e[i]; if(!c||seen[c])continue; seen[c]=1;
+    var k=twKey(x,y,c); u.p[k]=k; u.pd[k]=(t.pad===c)?1:0; u.sc[k]=false; u.paid[k]=0;
+  }
+  var touched={};
+  for(i=0;i<4;i++){
+    var col=t.e[i]; if(!col)continue;
+    var nb=st.board[(x+TWDIR[i][0])+","+(y+TWDIR[i][1])];
+    if(!nb||nb.e[(i+2)%4]!==col)continue;
+    var a=twFind(u,twKey(x,y,col)),b=twFind(u,twKey(nb.x,nb.y,col));
+    if(a!==b){u.p[b]=a;u.pd[a]+=u.pd[b];u.sc[a]=u.sc[a]||u.sc[b];u.paid[a]+=u.paid[b];}
+    touched[twFind(u,twKey(x,y,col))]=1;
+  }
+  for(i=0;i<4;i++) if(t.e[i]) touched[twFind(u,twKey(x,y,t.e[i]))]=1;
+  var nets=0;
+  for(var r in touched){
+    var rr=+r;
+    if(u.pd[rr]>=2){
+      if(!u.sc[rr]){u.sc[rr]=true;u.paid[rr]=2;nets++;}
+      else if(u.pd[rr]>u.paid[rr]){u.paid[rr]=u.pd[rr];nets+=.5;}
+    }
+  }
+  return nets;
+}
+function twRebuild(st){
+  st.routed={};
+  for(var k in st.uf.p){ var r=twFind(st.uf,+k); if(st.uf.pd[r]>=2) st.routed[k]=1; }
+}
+function twRefill(st){
+  for(var i=0;i<3;i++){
+    if(!st.hand[i]&&st.deck.length){ var raw=st.deck.shift(); st.hand[i]={e:raw.e,pad:raw.pad,rot:0}; }
+  }
+}
+function twBest(st){
+  var fr=twFrontier(st.board),best=null;
+  for(var h=0;h<3;h++){
+    var t=st.hand[h]; if(!t)continue;
+    for(var r=0;r<4;r++){
+      var e=twRot(t.e,r);
+      for(var i=0;i<fr.length;i++){
+        var res=twCheck(st.board,fr[i][0],fr[i][1],e);
+        if(!res)continue;
+        var sc=res.tr*4+res.bl+(res.n===4?8:0)+(t.pad?2:0);
+        if(!best||sc>best.sc) best={sc:sc,h:h,e:e,x:fr[i][0],y:fr[i][1],pad:t.pad,n:res.n,tr:res.tr};
+      }
+    }
+  }
+  return best;
+}
+function twSetup(s,seed){
+  var gen=twGen(seed);
+  var feederW=Math.max(26,Math.min(56,s.w*.15));
+  var cell=Math.max(8,Math.min((s.w-feederW-26)/(TWN+.5), s.h/(TWN+.9)));
+  var bw=cell*TWN;
+  var st={seed:seed,board:{},deck:gen.tiles.slice(),hand:[null,null,null],sel:0,
+    uf:{p:{},pd:{},sc:{},paid:{}},routed:{},
+    cell:cell,ox:feederW+16+Math.max(0,(s.w-feederW-16-bw)/2),oy:(s.h-cell*TWN)/2,
+    feederW:feederW,mini:Math.max(16,Math.min(feederW-10,(s.h-26)/3.4)),
+    head:{x:0,y:0},target:null,phase:"seek",timer:.55,
+    placed:0,total:gen.tiles.length,nets:0,salv:3,des:2,
+    parts:[],shake:0,sx:0,sy:0,flash:0,flashCol:"#a8e83c",done:false};
+  st.head.x=st.ox+bw/2;st.head.y=st.oy+cell*TWN/2;
+  st.board[gen.cx+","+gen.cy]={x:gen.cx,y:gen.cy,e:gen.seedTile.e,pad:gen.seedTile.pad,anim:1,des:"U1"};
+  twUfAdd(st,gen.cx,gen.cy,gen.seedTile);
+  twRefill(st);twRebuild(st);
+  s.state=st;
+}
+function twPlace(st,b){
+  st.board[b.x+","+b.y]={x:b.x,y:b.y,e:b.e,pad:b.pad,anim:0,des:(b.pad?"R":"U")+st.des++};
+  st.placed++;
+  var gained=twUfAdd(st,b.x,b.y,{e:b.e,pad:b.pad});
+  twRebuild(st);
+  if(gained>=1){st.nets++;st.flash=.3;st.flashCol="#a8e83c";}
+  st.shake=Math.max(st.shake,b.n>=3?3.4:1.8);
+  var cx=st.ox+(b.x+.5)*st.cell, cy=st.oy+(b.y+.5)*st.cell;
+  for(var i=0;i<4;i++){
+    if(!b.e[i])continue;
+    var ex=cx+TWDIR[i][0]*st.cell*.5, ey=cy+TWDIR[i][1]*st.cell*.5;
+    for(var k=0;k<5;k++){
+      var a=Math.random()*TAU,sp=12+Math.random()*54;
+      st.parts.push({x:ex,y:ey,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,r:.8+Math.random()*1.8,
+        life:.25+Math.random()*.35,max:.6,c:TWNET[b.e[i]]});
+    }
+  }
+  if(st.parts.length>200) st.parts.splice(0,st.parts.length-200);
+  st.hand[b.h]=null;twRefill(st);
+  for(var j=0;j<3;j++) if(st.hand[j]){st.sel=j;break;}
+}
+function twTile(c,px,py,S,e,pad,opt){
+  opt=opt||{};
+  var cx=px+S/2,cy=py+S/2,i;
+  c.save();
+  if(opt.alpha!==undefined) c.globalAlpha=opt.alpha;
+  c.beginPath();
+  var r=S*.13,x=px+1.5,y=py+1.5,w=S-3,h=S-3;
+  c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();
+  c.fillStyle=opt.ghost?"rgba(20,88,63,.7)":"#0f4634";c.fill();
+  c.lineWidth=opt.ghost?1.8:1;
+  c.strokeStyle=opt.ghost?"#a8e83c":(opt.sel?"#f0c04a":"rgba(238,246,240,.14)");
+  c.stroke();
+  var ends=[[cx,py+2],[px+S-2,cy],[cx,py+S-2],[px+2,cy]];
+  var byCol={};
+  for(i=0;i<4;i++) if(e[i]) (byCol[e[i]]=byCol[e[i]]||[]).push(i);
+  for(var col in byCol){
+    var cc=+col,idxs=byCol[col];
+    var ox=cx+TWOFF[cc-1][0]*S, oy=cy+TWOFF[cc-1][1]*S;
+    c.lineCap="round";
+    for(var k=0;k<idxs.length;k++){
+      var en=ends[idxs[k]];
+      c.strokeStyle="rgba(0,0,0,.45)";c.lineWidth=S*.19;
+      c.beginPath();c.moveTo(ox,oy);c.lineTo(en[0],en[1]);c.stroke();
+      c.strokeStyle=TWNET[cc];c.lineWidth=S*.125;
+      c.beginPath();c.moveTo(ox,oy);c.lineTo(en[0],en[1]);c.stroke();
+      if(opt.routed&&opt.routed[cc]){
+        c.save();c.globalCompositeOperation="lighter";c.shadowColor=TWNET[cc];c.shadowBlur=S*.36;
+        c.strokeStyle=TWNET[cc];c.lineWidth=S*.07;
+        c.beginPath();c.moveTo(ox,oy);c.lineTo(en[0],en[1]);c.stroke();c.restore();
+      }
+      c.strokeStyle="rgba(255,255,255,.4)";c.lineWidth=Math.max(.6,S*.03);
+      c.beginPath();c.moveTo(ox,oy);c.lineTo(en[0],en[1]);c.stroke();
+    }
+    if(idxs.length>1){c.fillStyle=TWNET[cc];c.beginPath();c.arc(ox,oy,S*.075,0,TAU);c.fill();}
+  }
+  for(i=0;i<4;i++){
+    var e2=ends[i],hz=(i===1||i===3);
+    var w2=hz?S*.07:S*.2, h2=hz?S*.2:S*.07;
+    c.fillStyle=e[i]?TWNET[e[i]]:"rgba(217,201,163,.55)";
+    c.fillRect(e2[0]-w2/2,e2[1]-h2/2,w2,h2);
+  }
+  if(pad){
+    var px2=cx+TWOFF[pad-1][0]*S, py2=cy+TWOFF[pad-1][1]*S;
+    if(opt.routed&&opt.routed[pad]){
+      c.save();c.globalCompositeOperation="lighter";c.globalAlpha=.4+.3*Math.sin((opt.t||0)*4);
+      c.fillStyle=TWNET[pad];c.beginPath();c.arc(px2,py2,S*.26,0,TAU);c.fill();c.restore();
+    }
+    c.fillStyle=TWNET[pad];c.beginPath();c.arc(px2,py2,S*.16,0,TAU);c.fill();
+    c.strokeStyle="rgba(238,246,240,.75)";c.lineWidth=1.1;c.stroke();
+    c.fillStyle="#041a13";c.beginPath();c.arc(px2,py2,S*.065,0,TAU);c.fill();
+  }
+  if(opt.des&&S>34){
+    c.fillStyle="rgba(238,246,240,.4)";c.font='400 '+Math.round(S*.15)+'px "Share Tech Mono", monospace';
+    c.textAlign="left";c.fillText(opt.des,px+S*.1,py+S*.25);
+  }
+  c.restore();
+}
+registerPreview("tracework",{
+  init:function(s){ twSetup(s,100000+((Math.random()*899999)|0)); },
+  draw:function(s,dt){
+    var st=s.state,c=s.ctx,w=s.w,h=s.h,i;
+    st.timer-=dt;
+    if(st.phase==="seek"){
+      if(st.timer<=0){
+        var alive=st.hand.some(function(t){return !!t;});
+        if(!alive&&!st.deck.length){ st.phase="done";st.timer=1.6;st.flash=.42;st.flashCol="#a8e83c";st.done=true; }
+        else {
+          var b=twBest(st);
+          if(b){ st.sel=b.h;st.target=b;st.phase="aim";st.timer=.42; }
+          else if(st.salv>0){ st.salv--;st.hand[0]=null;twRefill(st);st.flash=.22;st.flashCol="#ff5fa8";st.timer=.3; }
+          else { st.phase="done";st.timer=1.2;st.flash=.34;st.flashCol="#ff5252";st.done=false; }
+        }
+      }
+    } else if(st.phase==="aim"){
+      if(st.timer<=0){ twPlace(st,st.target);st.target=null;st.phase="seek";st.timer=.2; }
+    } else if(st.phase==="done"){
+      if(st.timer<=0){ twSetup(s,100000+((Math.random()*899999)|0)); return; }
+    }
+    var tx=st.target?st.ox+(st.target.x+.5)*st.cell:st.ox+TWN*st.cell/2;
+    var ty=st.target?st.oy+(st.target.y+.5)*st.cell:st.oy+TWN*st.cell/2;
+    var kk=1-Math.exp(-dt*9);
+    st.head.x+=(tx-st.head.x)*kk;st.head.y+=(ty-st.head.y)*kk;
+    for(i=st.parts.length-1;i>=0;i--){
+      var q=st.parts[i];q.life-=dt;
+      if(q.life<=0){st.parts.splice(i,1);continue;}
+      q.x+=q.vx*dt;q.y+=q.vy*dt;q.vx*=.93;q.vy*=.93;
+    }
+    st.shake*=Math.exp(-dt*8);
+    st.sx=(Math.random()-.5)*st.shake;st.sy=(Math.random()-.5)*st.shake;
+    if(st.flash>0) st.flash=Math.max(0,st.flash-dt*2.2);
+
+    c.fillStyle="#041a13";c.fillRect(0,0,w,h);
+    c.fillStyle="rgba(238,246,240,.022)";
+    for(var gy=0;gy<h;gy+=6) for(var gx=(gy/6%2?3:0);gx<w;gx+=6) c.fillRect(gx,gy,3,3);
+    c.save();
+    c.translate(st.sx,st.sy);
+    var cell=st.cell,OX=st.ox,OY=st.oy,BW=TWN*cell;
+    c.fillStyle="rgba(10,50,38,.6)";c.fillRect(OX,OY,BW,BW);
+    c.strokeStyle="rgba(240,192,74,.34)";c.lineWidth=1.2;c.strokeRect(OX-.5,OY-.5,BW+1,BW+1);
+    c.strokeStyle="rgba(238,246,240,.05)";c.lineWidth=1;c.beginPath();
+    for(i=1;i<TWN;i++){c.moveTo(OX+i*cell,OY);c.lineTo(OX+i*cell,OY+BW);c.moveTo(OX,OY+i*cell);c.lineTo(OX+BW,OY+i*cell);}
+    c.stroke();
+    c.fillStyle="rgba(238,246,240,.12)";
+    for(var yy=0;yy<=TWN;yy++)for(var xx=0;xx<=TWN;xx++) c.fillRect(OX+xx*cell-1,OY+yy*cell-1,2,2);
+    var fid=[[0,0],[TWN,0],[0,TWN],[TWN,TWN]];
+    for(i=0;i<4;i++){
+      var fx=OX+fid[i][0]*cell,fy=OY+fid[i][1]*cell;
+      c.strokeStyle="rgba(240,192,74,.55)";c.lineWidth=1.1;
+      c.beginPath();c.arc(fx,fy,4.5,0,TAU);c.stroke();
+      c.beginPath();c.moveTo(fx-8,fy);c.lineTo(fx+8,fy);c.moveTo(fx,fy-8);c.lineTo(fx,fy+8);c.stroke();
+    }
+    for(var k in st.board){
+      var t=st.board[k];
+      if(t.anim<1) t.anim=Math.min(1,t.anim+.11);
+      var pop=1+(1-t.anim)*.18;
+      var rc={};
+      for(var cc=1;cc<=4;cc++) if(st.routed[twKey(t.x,t.y,cc)]) rc[cc]=1;
+      var px=OX+t.x*cell,py=OY+t.y*cell;
+      c.save();c.translate(px+cell/2,py+cell/2);c.scale(pop,pop);c.translate(-cell/2,-cell/2);
+      twTile(c,0,0,cell,t.e,t.pad,{routed:rc,des:t.des,t:s.t});
+      c.restore();
+    }
+    if(st.target){
+      var gx2=OX+st.target.x*cell,gy2=OY+st.target.y*cell;
+      twTile(c,gx2,gy2,cell,st.target.e,st.target.pad,{ghost:true,alpha:.62,t:s.t});
+    }
+    var fW=st.feederW,mini=st.mini;
+    var stackH=mini*3+12, fy0=(h-stackH)/2;
+    c.fillStyle="rgba(6,37,28,.7)";c.fillRect(6,fy0-8,fW,stackH+16);
+    c.strokeStyle="rgba(240,192,74,.2)";c.lineWidth=1;c.strokeRect(6.5,fy0-7.5,fW-1,stackH+15);
+    for(i=0;i<3;i++){
+      var ht=st.hand[i], mx=6+(fW-mini)/2, my=fy0+i*(mini+6);
+      if(ht) twTile(c,mx,my,mini,ht.e,ht.pad,{sel:st.sel===i,t:s.t});
+      else {
+        c.strokeStyle="rgba(238,246,240,.13)";c.lineWidth=1;
+        c.strokeRect(mx+.5,my+.5,mini-1,mini-1);
+      }
+    }
+    c.save();
+    c.globalAlpha=.9;
+    c.strokeStyle="rgba(238,246,240,.22)";c.lineWidth=1;
+    c.beginPath();c.moveTo(st.head.x,OY-14);c.lineTo(st.head.x,st.head.y-cell*.42);c.stroke();
+    c.strokeStyle=st.target?"#a8e83c":"rgba(238,246,240,.4)";c.lineWidth=1.5;
+    var hr=cell*.42;
+    c.beginPath();c.arc(st.head.x,st.head.y,hr,0,TAU);c.stroke();
+    c.beginPath();
+    c.moveTo(st.head.x-hr-4,st.head.y);c.lineTo(st.head.x-hr+3,st.head.y);
+    c.moveTo(st.head.x+hr-3,st.head.y);c.lineTo(st.head.x+hr+4,st.head.y);
+    c.moveTo(st.head.x,st.head.y-hr-4);c.lineTo(st.head.x,st.head.y-hr+3);
+    c.moveTo(st.head.x,st.head.y+hr-3);c.lineTo(st.head.x,st.head.y+hr+4);
+    c.stroke();
+    c.fillStyle=st.target?"rgba(168,232,60,.85)":"rgba(238,246,240,.4)";
+    c.beginPath();c.arc(st.head.x,st.head.y,Math.max(1.6,cell*.07),0,TAU);c.fill();
+    c.restore();
+    for(i=0;i<st.parts.length;i++){
+      var p=st.parts[i],al=clamp(p.life/p.max,0,1);
+      c.globalAlpha=al;c.fillStyle=p.c;
+      c.beginPath();c.arc(p.x,p.y,p.r*(.4+al*.6),0,TAU);c.fill();
+    }
+    c.globalAlpha=1;
+    c.restore();
+    c.fillStyle="rgba(238,246,240,.34)";
+    c.font='400 '+Math.max(7,Math.round(h*.038))+'px "Share Tech Mono", monospace';
+    c.textAlign="left";c.fillText("SEED "+st.seed,8,h-7);
+    c.textAlign="right";c.fillText(st.placed+"/"+st.total+" · NETS "+st.nets,w-8,h-7);
+    c.textAlign="left";
+    var vg=c.createRadialGradient(w/2,h/2,Math.min(w,h)*.34,w/2,h/2,Math.max(w,h)*.78);
+    vg.addColorStop(0,"rgba(2,12,9,0)");vg.addColorStop(1,"rgba(2,12,9,.7)");
+    c.fillStyle=vg;c.fillRect(0,0,w,h);
+    if(st.phase==="done"){
+      c.fillStyle="rgba(4,26,19,.72)";c.fillRect(0,h*.42,w,h*.16);
+      c.fillStyle=st.done?"#a8e83c":"#ff5252";
+      c.font='700 '+Math.max(9,Math.round(h*.055))+'px "Share Tech Mono", monospace';
+      c.textAlign="center";c.fillText(st.done?"DRC PASSED · NEW SEED":"DRC FAILED · NEW SEED",w/2,h*.51);
+      c.textAlign="left";
+    }
+    if(st.flash>.003){c.save();c.globalAlpha=Math.min(.4,st.flash);c.fillStyle=st.flashCol;c.fillRect(0,0,w,h);c.restore();}
   }
 });
 
@@ -1499,8 +1842,8 @@ for(var ai=0;ai<FAQ.length;ai++){
      '<div class="acc-panel"><div class="acc-inner"><div>'+FAQ[ai].a+'</div></div></div></div>';
 }
 $("acc").innerHTML=ah;
-var tick='<span>CERTIFIED SLOP <em>◆</em> FIVE CANS IN STOCK <em>◆</em> NO THOUGHTS, JUST LOOPS <em>◆</em> SOURCE AVAILABLE <em>◆</em> ZERO TRACKING <em>◆</em> MAY CONTAIN TRACES OF TASTE <em>◆</em> ONE MORE GO <em>◆</em> </span>';
-$("ttrack").innerHTML=tick+tick;
+var tickerText='<span>CERTIFIED SLOP <em>◆</em> SIX CANS IN STOCK <em>◆</em> NO THOUGHTS, JUST LOOPS <em>◆</em> SOURCE AVAILABLE <em>◆</em> ZERO TRACKING <em>◆</em> MAY CONTAIN TRACES OF TASTE <em>◆</em> ONE MORE GO <em>◆</em> </span>';
+$("ttrack").innerHTML=tickerText+tickerText;
 
 /* ================= main loop ================= */
 var last=0,clockAcc=0,clockSec=0,gaugeAcc=0,scrollY=-1,parEls=document.querySelectorAll("[data-par]");
@@ -1544,7 +1887,7 @@ var revObs=null;
 function observeReveals(){
   if(!window.IntersectionObserver){
     var all=document.querySelectorAll("[data-reveal]");
-    for(var a=0;a<all.length;a++){all[a].classList.add("in");}
+    for(var a=0;a<all.length;a++) all[a].classList.add("in");
     var bw=document.querySelectorAll("[data-w]");
     for(var b=0;b<bw.length;b++) bw[b].style.width=bw[b].getAttribute("data-w")+"%";
     return;
