@@ -6,7 +6,7 @@ A tiny arcade of browser games generated end to end by a language model, plus on
 page to hold them. No build step, no dependencies, no bundler, no tracking, no
 accounts. Every game is a single self-contained HTML file.
 
-**[Live shelf →](https://YOUR-USERNAME.github.io/YOUR-REPO/)** *(update after enabling Pages)*
+**[Live shelf →](https://demerest.github.io/sigle-page-slop/)** *(update after enabling Pages)*
 
 ---
 
@@ -34,15 +34,6 @@ Both keep a personal best per difficulty in `localStorage`.
 **Hub shortcuts:** `R` random game · `1` `2` launch a can · `M` mute UI sound · `Esc` close menu
 
 ---
-
-## Deploy to GitHub Pages
-
-1. Push this folder to a repo.
-2. **Settings → Pages → Build and deployment → Deploy from a branch**.
-3. Branch `main`, folder `/ (root)`, Save.
-4. Wait ~1 minute. Your shelf is at `https://YOUR-USERNAME.github.io/YOUR-REPO/`.
-
-Filenames are case-sensitive on Pages — keep them lowercase.
 
 ## Files
 
