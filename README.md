@@ -6,7 +6,7 @@ A tiny arcade of browser games generated end to end by a language model, plus on
 page to hold them. No build step, no dependencies, no bundler, no tracking, no
 accounts. Every game is a single self-contained HTML file.
 
-**[Live shelf →](https://demerest.github.io/sigle-page-slop/)** *(update after enabling Pages)*
+**[Live shelf →](https://demerest.github.io/single-page-slop/)** *(update after enabling Pages)*
 
 ---
 
