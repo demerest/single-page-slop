@@ -39,6 +39,8 @@ Both keep a personal best per difficulty in `localStorage`.
 
 ```
 index.html      the shelf (hub page)
+styles.css      hub styles
+script.js       hub scripts (catalogue, previews, UI logic)
 skyward.html    game 01
 inkfall.html    game 02
 README.md       you are here
@@ -49,7 +51,7 @@ README.md       you are here
 ## Adding the next batch
 
 The hub is data-driven. Drop the new file next to `index.html`, then push one
-object onto the `GAMES` array near the top of the hub's `<script>`:
+object onto the `GAMES` array near the top of `script.js`:
 
 ```js
 GAMES.push({
