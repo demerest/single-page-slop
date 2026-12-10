@@ -4,8 +4,9 @@
 
 A tiny arcade of browser games generated end to end by a language model, plus one
 page to hold them. No build step, no dependencies, no bundler, no tracking, no
-accounts. Every game is a self-contained HTML file (SKYWARD keeps its styles and
-scripts beside it as `skyward.css` / `skyward.js`).
+accounts. Every game is a self-contained HTML file (SKYWARD and INKFALL keep
+their styles and scripts beside them as `skyward.css` / `skyward.js` and
+`inkfall.css` / `inkfall.js`).
 
 **[Live shelf →](https://demerest.github.io/single-page-slop/)** *(update after enabling Pages)*
 
@@ -46,6 +47,8 @@ skyward.html    game 01
 skyward.css     skyward styles
 skyward.js      skyward scripts
 inkfall.html    game 02
+inkfall.css     inkfall styles
+inkfall.js      inkfall scripts
 README.md       you are here
 ```
 
