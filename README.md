@@ -5,7 +5,9 @@
 A tiny arcade of browser games generated end to end by a language model, plus one
 page to hold them. No build step, no dependencies, no bundler, no tracking, no
 accounts. Every game is a plain HTML page that keeps its styles and scripts
-beside it as `<name>.css` / `<name>.js`.
+beside it as `<name>.css` / `<name>.js`. The hub does the same: `index.html`
+loads its scripts as an ordered stack of small `hub-*.js` files — core,
+catalogue, preview engine, one preview per can, shelf and UI.
 
 **[Live shelf →](https://demerest.github.io/single-page-slop/)** *(update after enabling Pages)*
 
@@ -45,7 +47,12 @@ Every game keeps a personal best per difficulty (and a mute preference) in
 ```
 index.html        the shelf (hub page)
 styles.css        hub styles
-script.js         hub scripts (catalogue, previews, UI logic)
+hub-core.js       hub scripts: shared helpers + interface sound
+hub-catalog.js    hub scripts: game catalogue, vat flavours, FAQ
+hub-preview-engine.js  hub scripts: preview registry + scene loop
+hub-preview-*.js       hub scripts: one live tile preview per can
+hub-shelf.js      hub scripts: shelf rendering + SLOP API
+hub-ui.js         hub scripts: main loop, interactions, boot
 skyward.html      game 01
 skyward.css       skyward styles
 skyward.js        skyward scripts
@@ -72,7 +79,7 @@ README.md         you are here
 ## Adding the next batch
 
 The hub is data-driven. Drop the new file next to `index.html`, then push one
-object onto the `GAMES` array near the top of `script.js`:
+object onto the `GAMES` array near the top of `hub-catalog.js`:
 
 ```js
 GAMES.push({
@@ -94,7 +101,10 @@ GAMES.push({
 ```
 
 The tile, footer link, product counter, keyboard shortcut and random dispenser all
-update from that one array. Nothing else needs editing.
+update from that one array. For a live tile preview, add `hub-preview-<id>.js`
+beside it (`registerPreview("<id>", { init, draw })` — same contract as the
+other tiles) plus its `<script>` tag in `index.html`. The `FERMENTING` and
+`FAQ` arrays live in `hub-catalog.js` too.
 
 **Not finished yet?** Put it in the `FERMENTING` array instead — it renders as a
 "still in the vat" card with a progress bar:
@@ -117,7 +127,7 @@ machine. Clear your site data and it is all gone.
 
 | Key | Written by | Contents |
 | --- | --- | --- |
-| `slop.muted` · `slop.requests` | the hub (`script.js`) | UI mute preference · flavour requests |
+| `slop.muted` · `slop.requests` | the hub (`hub-core.js` · `hub-ui.js`) | UI mute preference · flavour requests |
 | `skyward.diff` · `skyward.best` · `skyward.muted` | `skyward.js` | difficulty · per-difficulty bests · mute |
 | `inkfall.diff` · `inkfall.best` · `inkfall.muted` · `inkfall.last` · `inkfall.runno` | `inkfall.js` | difficulty · per-difficulty bests · mute · last finished run · run counter (PNG report number) |
 | `undercroft.diff` · `undercroft.best` · `undercroft.muted` | `undercroft.js` | difficulty · per-difficulty bests · mute |

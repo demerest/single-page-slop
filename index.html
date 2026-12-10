@@ -314,11 +314,12 @@
                 You can lose one. You will probably start another.
               </p>
               <p>
-                The hub is three files — HTML, CSS and JavaScript — with no
-                build step and no dependencies, and every can on the shelf is
-                still a single HTML file. The shelf itself is data-driven: one
-                array entry adds a game, one registry call adds its live
-                preview. View source, steal a loop, ship your own batch.
+                The hub is plain HTML, CSS and a stack of small JavaScript files
+                — no build step and no dependencies — and every can on the shelf
+                keeps its styles and scripts beside it. The shelf itself is
+                data-driven: one array entry adds a game, one registry call adds
+                its live preview. View source, steal a loop, ship your own
+                batch.
               </p>
               <div class="label">
                 <h4>NUTRITION FACTS</h4>
@@ -520,6 +521,17 @@
       ><button id="toastAct" type="button" hidden>UNDO</button>
     </div>
 
-    <script src="script.js"></script>
+    <script src="hub-core.js"></script>
+    <script src="hub-catalog.js"></script>
+    <script src="hub-preview-engine.js"></script>
+    <script src="hub-preview-skyward.js"></script>
+    <script src="hub-preview-inkfall.js"></script>
+    <script src="hub-preview-undercroft.js"></script>
+    <script src="hub-preview-via.js"></script>
+    <script src="hub-preview-wobble.js"></script>
+    <script src="hub-preview-tracework.js"></script>
+    <script src="hub-preview-vat.js"></script>
+    <script src="hub-shelf.js"></script>
+    <script src="hub-ui.js"></script>
   </body>
 </html>
