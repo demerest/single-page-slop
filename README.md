@@ -4,10 +4,8 @@
 
 A tiny arcade of browser games generated end to end by a language model, plus one
 page to hold them. No build step, no dependencies, no bundler, no tracking, no
-accounts. Every game is a self-contained HTML file — SKYWARD, INKFALL,
-UNDERCROFT and CHEZ WOBBLE keep their styles and scripts beside them as
-`skyward.css` / `skyward.js`, `inkfall.css` / `inkfall.js`, `undercroft.css` /
-`undercroft.js` and `chez-wobble.css` / `chez-wobble.js`.
+accounts. Every game is a plain HTML page that keeps its styles and scripts
+beside it as `<name>.css` / `<name>.js`.
 
 **[Live shelf →](https://demerest.github.io/single-page-slop/)** *(update after enabling Pages)*
 
@@ -57,11 +55,15 @@ inkfall.js        inkfall scripts
 undercroft.html   game 03
 undercroft.css    undercroft styles
 undercroft.js     undercroft scripts
-via-dolorosa.html game 04 (still one file)
+via-dolorosa.html game 04
+via-dolorosa.css  via-dolorosa styles
+via-dolorosa.js   via-dolorosa scripts
 chez-wobble.html  game 05
 chez-wobble.css   chez-wobble styles
 chez-wobble.js    chez-wobble scripts
-tracework.html    game 06 (still one file)
+tracework.html    game 06
+tracework.css     tracework styles
+tracework.js      tracework scripts
 README.md         you are here
 ```
 
@@ -119,6 +121,6 @@ machine. Clear your site data and it is all gone.
 | `skyward.diff` · `skyward.best` · `skyward.muted` | `skyward.js` | difficulty · per-difficulty bests · mute |
 | `inkfall.diff` · `inkfall.best` · `inkfall.muted` · `inkfall.last` · `inkfall.runno` | `inkfall.js` | difficulty · per-difficulty bests · mute · last finished run · run counter (PNG report number) |
 | `undercroft.diff` · `undercroft.best` · `undercroft.muted` | `undercroft.js` | difficulty · per-difficulty bests · mute |
-| `via.diff` · `via.rec` · `via.unlocked` · `via.bestRun` · `via.muted` | `via-dolorosa.html` | difficulty · per-station bests (time, deaths) · unlocked stations · best run per difficulty · mute |
+| `via.diff` · `via.rec` · `via.unlocked` · `via.bestRun` · `via.muted` | `via-dolorosa.js` | difficulty · per-station bests (time, deaths) · unlocked stations · best run per difficulty · mute |
 | `wobble.diff` · `wobble.best` · `wobble.muted` | `chez-wobble.js` | difficulty · best service · mute |
-| `trace.diff` · `trace.best` · `trace.muted` | `tracework.html` | difficulty · best boards (score + seed) · mute |
+| `trace.diff` · `trace.best` · `trace.muted` | `tracework.js` | difficulty · best boards (score + seed) · mute |
