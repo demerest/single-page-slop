@@ -4,10 +4,10 @@
 
 A tiny arcade of browser games generated end to end by a language model, plus one
 page to hold them. No build step, no dependencies, no bundler, no tracking, no
-accounts. Every game is a self-contained HTML file (SKYWARD, INKFALL and
-CHEZ WOBBLE keep their styles and scripts beside them as `skyward.css` /
-`skyward.js`, `inkfall.css` / `inkfall.js` and `chez-wobble.css` /
-`chez-wobble.js`).
+accounts. Every game is a self-contained HTML file — SKYWARD, INKFALL,
+UNDERCROFT and CHEZ WOBBLE keep their styles and scripts beside them as
+`skyward.css` / `skyward.js`, `inkfall.css` / `inkfall.js`, `undercroft.css` /
+`undercroft.js` and `chez-wobble.css` / `chez-wobble.js`.
 
 **[Live shelf →](https://demerest.github.io/single-page-slop/)** *(update after enabling Pages)*
 
@@ -21,39 +21,48 @@ Open `index.html` in any browser. That's it — it works from `file://` too.
 | --- | --- | --- |
 | **SKYWARD** | `skyward.html` | One-tap isometric tower stacker. Perfect chains widen the tower back, six biomes, prism rush, endless altitude. |
 | **INKFALL** | `inkfall.html` | Risograph bullet-hell. 12 waves, 3 bosses, 11 upgrades, graze-to-bomb, and it exports your finished run as a PNG. |
+| **UNDERCROFT** | `undercroft.html` | Medieval procedural-labyrinth roguelite. Your torch is both lantern and hourglass, every depth is dug anew, relics hide in the dead ends — and something down there counts your steps. |
+| **VIA DOLOROSA** | `via-dolorosa.html` | Precision platformer. Twelve chambers of iron teeth, dash and wall-jumps, death in a third of a second — and every death stays painted on the stone. |
+| **CHEZ WOBBLE** | `chez-wobble.html` | Balance-physics service sim. One tray, eight courses, a live goose. Walk fast and it wobbles; crawl and the soup gets cold. |
+| **TRACEWORK** | `tracework.html` | Seeded layout puzzle. A fabricated tray of copper tiles where every touching edge must match — route the nets, clear the tray, then blame the seed. |
 
-Both keep a personal best per difficulty in `localStorage`.
+Every game keeps a personal best per difficulty (and a mute preference) in
+`localStorage`.
 
 ### Controls
 
-| | SKYWARD | INKFALL |
-| --- | --- | --- |
-| Move / act | `Space` / click / tap to drop | mouse, drag, or `WASD` / arrows |
-| Fire | — | automatic |
-| Special | — | `Space` / right-click = splatter bomb, hold `Shift` = focus |
-| Pick upgrade | — | `1` `2` `3` |
-| Pause / restart / mute | `P` / `R` / `M` | `P` / `R` / `M` |
+| | SKYWARD | INKFALL | UNDERCROFT | VIA DOLOROSA | CHEZ WOBBLE | TRACEWORK |
+| --- | --- | --- | --- | --- | --- | --- |
+| Move / act | `Space` / click / tap to drop | mouse, drag, or `WASD` / arrows | `WASD` / arrows / tap a lit stone | `A` `D` move · `Space` jump | `A` `D` shuffle | `1` `2` `3` pick tile · click to place |
+| Special | — | auto-fire · `Space` / right-click = splatter bomb · hold `Shift` = focus | hold `Space` = raise torch | `Shift` = dash | hold `Space` = steady | `R` rotate · `X` salvage |
+| Board / upgrades | — | `1` `2` `3` pick upgrade | — | — | — | drag = pan · wheel = zoom |
+| Pause / restart / mute | `P` / `R` / `M` | `P` / `R` / `M` | `P` / `R` / `M` | `P` / `R` / `M` | `P` / `R` / `M` | `P` / `N`, `R` / `M` |
 
-**Hub shortcuts:** `R` random game · `1` `2` launch a can · `M` mute UI sound · `Esc` close menu
+**Hub shortcuts:** `R` random game · `1`–`6` launch a can · `M` mute UI sound · `Esc` close menu
 
 ---
 
 ## Files
 
 ```
-index.html      the shelf (hub page)
-styles.css      hub styles
-script.js       hub scripts (catalogue, previews, UI logic)
-skyward.html    game 01
-skyward.css     skyward styles
-skyward.js      skyward scripts
-inkfall.html    game 02
-inkfall.css     inkfall styles
-inkfall.js      inkfall scripts
-chez-wobble.html game 05
-chez-wobble.css  chez-wobble styles
-chez-wobble.js   chez-wobble scripts
-README.md       you are here
+index.html        the shelf (hub page)
+styles.css        hub styles
+script.js         hub scripts (catalogue, previews, UI logic)
+skyward.html      game 01
+skyward.css       skyward styles
+skyward.js        skyward scripts
+inkfall.html      game 02
+inkfall.css       inkfall styles
+inkfall.js        inkfall scripts
+undercroft.html   game 03
+undercroft.css    undercroft styles
+undercroft.js     undercroft scripts
+via-dolorosa.html game 04 (still one file)
+chez-wobble.html  game 05
+chez-wobble.css   chez-wobble styles
+chez-wobble.js    chez-wobble scripts
+tracework.html    game 06 (still one file)
+README.md         you are here
 ```
 
 ---
@@ -101,5 +110,15 @@ FAQ entries live in the `FAQ` array (`{q, a}`); answers accept inline HTML.
 
 ## What's stored locally
 
+No cookies, no accounts, no analytics — just `localStorage` on your own
+machine. Clear your site data and it is all gone.
+
 | Key | Written by | Contents |
-| --- | ---
+| --- | --- | --- |
+| `slop.muted` · `slop.requests` | the hub (`script.js`) | UI mute preference · flavour requests |
+| `skyward.diff` · `skyward.best` · `skyward.muted` | `skyward.js` | difficulty · per-difficulty bests · mute |
+| `inkfall.diff` · `inkfall.best` · `inkfall.muted` · `inkfall.last` · `inkfall.runno` | `inkfall.js` | difficulty · per-difficulty bests · mute · last finished run · run counter (PNG report number) |
+| `undercroft.diff` · `undercroft.best` · `undercroft.muted` | `undercroft.js` | difficulty · per-difficulty bests · mute |
+| `via.diff` · `via.rec` · `via.unlocked` · `via.bestRun` · `via.muted` | `via-dolorosa.html` | difficulty · per-station bests (time, deaths) · unlocked stations · best run per difficulty · mute |
+| `wobble.diff` · `wobble.best` · `wobble.muted` | `chez-wobble.js` | difficulty · best service · mute |
+| `trace.diff` · `trace.best` · `trace.muted` | `tracework.html` | difficulty · best boards (score + seed) · mute |
