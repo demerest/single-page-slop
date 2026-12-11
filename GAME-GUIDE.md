@@ -1,0 +1,264 @@
+# GAME GUIDE — making a new can (AI brief)
+
+> A step-by-step brief for an AI agent: design one new game, build it as a
+> self-contained trio (`<id>.html` / `.css` / `.js`), give it a live tile
+> preview, and wire it into the shelf. Read this before writing any code.
+
+The shelf today: six cans — SKYWARD, INKFALL, UNDERCROFT, VIA DOLOROSA,
+CHEZ WOBBLE, TRACEWORK — plus one hub page (`index.html`) that loads its
+scripts as an ordered stack of small `hub-*.js` files. No build step, no
+dependencies, no bundler, no tracking. Everything must keep working from
+`file://`.
+
+---
+
+## 1. The differentiation rule (read this first)
+
+**A new game must be visually AND mechanically different from all six
+existing cans, unless the user explicitly states otherwise.**
+
+"Visually different" and "mechanically different" are both required — a
+reskinned stacker is not a new game, and a new palette on the same core verb
+is not a new game. Before starting, write down in one sentence what the new
+can does that none of the six do, and what it looks like that none of the six
+look like. If you cannot answer both, pick a different direction.
+
+### What already exists — do not repeat
+
+| Can              | Core verb (mechanic)                                    | Input                                | Visual identity                                                   |
+| ---------------- | ------------------------------------------------------- | ------------------------------------ | ----------------------------------------------------------------- |
+| **SKYWARD**      | One-tap tower stacking, perfect chains                  | 1 button (`Space`/click)             | Neon isometric slabs, aurora sky, synth gradients                 |
+| **INKFALL**      | Bullet-hell dodging, graze-to-bomb, wave upgrades       | Mouse + `Space`                      | Risograph print shop: paper grain, ink blobs, halftone            |
+| **UNDERCROFT**   | Torch-lit procedural labyrinth roguelite                | `WASD`/arrows/tap                    | Medieval dark: torch falloff, fog, candlelight, stone             |
+| **VIA DOLOROSA** | Precision platformer, instant respawn, death memory     | `A` `D` + `Space` jump, `Shift` dash | Iron chambers, blood murals, red/lime on dark stone               |
+| **CHEZ WOBBLE**  | Balance-physics service sim, tray stacking under wobble | 2 keys (`A` `D`) + hold to steady    | Cartoon restaurant, teal/coral, slapstick physics                 |
+| **TRACEWORK**    | Seeded tile-laying puzzle, edge matching                | Mouse: pick/place, `R` rotate        | Fabricated copper PCB tray, gold/cyan traces, pick-and-place head |
+
+Untouched territory includes (non-exhaustive): rhythm, typing, card/deduction,
+drawing, physics construction, tower defense, typing, idle/management,
+word games, stealth, fishing, cooking-time, light/pen-and-paper… The point is
+not the list — it is that the new can must occupy a cell of the design space
+the six do not cover.
+
+### Practical differentiation checklist
+
+- **Core verb** differs (not "stacking/dodging/walking/matching" again).
+- **Input scheme** differs where plausible (not another one-tap or mouse-only
+  game without a reason).
+- **Visual language + palette** differ: new renderer style, new color family.
+  Do not reuse another can's maths, palette, or preview renderer code.
+- **Run structure** differs: different pacing, scoring, failure mode, or
+  progression shape than the nearest existing can.
+
+---
+
+## 2. Hard constraints
+
+1. **One game = three files** beside `index.html`, exact lowercase names:
+   `<id>.html`, `<id>.css`, `<id>.js`. No subfolders, no assets directory
+   unless the user asks for one.
+2. **Classic scripts only.** No ES modules (`file://` blocks them), no
+   bundler, no npm dependencies, no build step. `"use strict";` at the top of
+   every JS file.
+3. **No network calls** except the font CDN. The game must run fully offline
+   and from `file://`. Reference display fonts by name with robust system
+   fallbacks (e.g. `--disp: "Bungee", "Arial Black", sans-serif;` — see
+   `chez-wobble.css`); the type may degrade offline, the game may not break.
+4. **Canvas 2D + `requestAnimationFrame`** for the play field. Vanilla JS.
+5. **Sound is procedural WebAudio only** — oscillators/noise generated at
+   runtime. Never reference or embed audio files. Copy the pattern from
+   `tracework.js` (lazy `AudioContext`, master gain, mute flag).
+6. **Persistence** via `localStorage`, keys prefixed per game
+   (`<prefix>.diff`, `<prefix>.best`, `<prefix>.muted`), wrapped in
+   try/catch like the hub's `store`/`load` in `hub-core.js`. Personal best
+   **per difficulty**, plus a mute preference.
+7. **Standard hub-facing keys:** `P` pause · `R` restart · `M` mute (plus
+   whatever game-specific keys you add, and document them — the README keeps
+   a controls table).
+8. **Touch-friendly:** the hub is opened on phones; every action must be
+   reachable by tap/click, and drags should be short and continuous.
+
+### Design bar (user expectations — non-negotiable)
+
+- **Input ergonomics:** continuous hold-to-aim/sweep keys, not single
+  presses for continuous actions; short drags; no key clusters that require
+  two hands on a phone.
+- **Thematic, varied effects:** every named effect must read as _its_ theme
+  (ink splatters for inkfall, sparks for metal…) and vary between events.
+  No generic particle confetti.
+- **Impactful game feel:** key events (land, die, clear, perfect) need loud,
+  punchy feedback — screen shake, flash, audio stinger, hit-stop. Subtle
+  micro-feedback is rejected; when in doubt, overshoot.
+
+### Process rules
+
+- Format before committing: `npx --yes prettier@3.10.2 --write <files>`
+  (plain `npx prettier` hangs on the install prompt — always pass `--yes`).
+- Verify, don't assume: `node --check` every JS file, then load the pages in
+  headless Chrome and assert DOM side effects + zero console errors (the
+  harness pattern used for the hub split).
+
+---
+
+## 3. Steps
+
+### Step 1 — Design decision (write it down first)
+
+One paragraph covering: genre + core verb, input scheme, run structure
+(length, difficulty, scoring, failure), art direction + palette (4 colors
+minimum for the tile strip), and the one-sentence pitch that will become the
+catalogue `line`. Check it against §1 — mechanically and visually distinct
+from all six.
+
+### Step 2 — Build the game trio
+
+`<id>.html` skeleton (mirrors `tracework.html`):
+
+```html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"
+    />
+    <title>GAME NAME — one-line descriptor</title>
+    <link rel="stylesheet" href="<id>.css" />
+  </head>
+  <body>
+    <!-- HUD, overlays, <canvas id="..."> -->
+    <script src="<id>.js"></script>
+  </body>
+</html>
+```
+
+- `<id>.css`: all styles, CSS variables for the palette, responsive.
+- `<id>.js`: the whole game — state machine (menu/playing/paused/dead),
+  input (keyboard + pointer + touch), `requestAnimationFrame` loop with
+  delta time, procedural sound, `localStorage` bests/mute, `P`/`R`/`M` keys.
+- Keep the file self-contained: the game must not import anything from the
+  hub or other games.
+
+### Step 3 — Live tile preview (optional but expected)
+
+Create `hub-preview-<id>.js` beside `index.html`:
+
+```js
+/* ADDICTIVE AI SLOP — hub: live tile preview for <ID>.
+   Loaded by index.html; keep the script order in index.html intact. */
+"use strict";
+
+registerPreview("<id>", {
+  init: function (s) {
+    // Runs on create AND on every resize. s.state is wiped before each
+    // init, so rebuild everything the preview needs here.
+    s.state = { t: 0 }; // s.ctx, s.w, s.h are ready
+  },
+  draw: function (s, dt) {
+    // One frame; only called while the tile is on screen.
+    // s.t is a continuously advancing clock in seconds.
+    s.ctx.fillStyle = "#10160a";
+    s.ctx.fillRect(0, 0, s.w, s.h);
+  },
+});
+```
+
+Contract notes:
+
+- `scene` = `{ ctx, w, h, dpr, t, state }`; the engine handles DPR scaling
+  (`ctx` is pre-transformed), so draw in CSS pixels `w`×`h`.
+- `init` re-runs on every resize and **wipes `s.state`** — never rely on
+  state surviving a resize.
+- `draw` only runs while the tile is visible (IntersectionObserver), so it is
+  free to be expensive-ish, but keep it cheap: previews share one animation
+  loop with every other tile.
+- The preview is a _miniature of the game's own renderer style_ — same
+  maths/aesthetic language, small. It is not a screenshot.
+
+Then add its `<script>` tag in `index.html` **after the other
+`hub-preview-*.js` tags and before `hub-shelf.js`**:
+
+```html
+<script src="hub-preview-<id>.js"></script>
+```
+
+Order matters: previews must exist before the shelf renders them.
+
+### Step 4 — Add the catalogue entry
+
+In `hub-catalog.js`, push one object onto `GAMES` (or append it to the
+literal):
+
+```js
+{
+  id: "snake-oil",              // unique slug; matches href and preview id
+  title: "SNAKE OIL",           // display name, uppercase
+  href: "snake-oil.html",       // exact lowercase filename beside index.html
+  preview: "snake-oil",         // registered preview id, or "none"
+  key: "7",                     // hub shortcut digit — next free after "6"
+  badge: "NEW BATCH",           // short marketing tag on the tile
+  kind: "ARCADE · ONE BUTTON",  // uppercase, " · " separated
+  line: "One sentence that sells the whole thing.",
+  acc: "#ffb020",               // tile accent (buttons, borders, hover glow)
+  acc2: "#ff2d6f",
+  shadow: "rgba(255,176,32,.22)", // glow color, must match acc
+  flav: ["#ffb020", "#ff2d6f", "#2de1ff", "#b8ff2e"], // 4-color flavour strip
+  stats: { DOPAMINE: 70, SKILL: 55, REGRET: 80 },      // 0–100 bars
+  meta: ["1 BUTTON", "~2 MIN RUNS"],                   // 3–4 short chips
+}
+```
+
+Everything else is automatic: the tile, footer links, product counter
+(`NN PRODUCTS IN STOCK`), keyboard shortcut (`hub-ui.js` matches
+`ev.key === GAMES[i].key`) and the random dispenser all read from this array.
+An odd product count automatically promotes the newest can to a full-width
+feature tile — no action needed.
+
+Not ready to ship? Put it in the `FERMENTING` array in `hub-catalog.js`
+instead (`{ n, d, p, s, c }` — name, description, progress %, status,
+color); it renders as a "still in the vat" card and takes no shelf slot.
+
+### Step 5 — Update the README
+
+Four places, keep the tables honest:
+
+1. **Play table** — add a row: `| **NAME** | \`name.html\` | one-liner |`.
+2. **Controls table** — add a column with move/act, special, pause/restart/mute.
+3. **Files section** — add the three game files (and `hub-preview-<id>.js`
+   among the hub scripts if you added one).
+4. **Storage table** — add the new `localStorage` keys and what they hold.
+
+### Step 6 — Verify
+
+- `node --check` on `<id>.js` and `hub-preview-<id>.js`.
+- Headless Chrome (`--dump-dom`, `--enable-logging=stderr`) on `index.html`:
+  assert the tile count grew, the new canvas exists, footer gained a link,
+  and stderr contains no `CONSOLE`/`Uncaught`/`Failed` lines.
+- Load `<id>.html` itself the same way and play-test by hand: menu → play →
+  die/restart → pause → mute → reload (best persisted).
+
+### Step 7 — Format, commit, push
+
+`npx --yes prettier@3.10.2 --write` the new/changed files, then commit with
+a message in the repo's style (e.g. "Add SNAKE OIL: game trio, hub preview,
+catalogue entry; README updated") and push.
+
+---
+
+## 4. Checklist
+
+- [ ] Mechanically distinct from all six cans (different core verb)
+- [ ] Visually distinct from all six cans (different palette + renderer style)
+- [ ] Unless the user explicitly waived §1
+- [ ] `<id>.html` / `.css` / `.js` beside `index.html`, lowercase, no deps
+- [ ] Works from `file://` and offline; no ES modules
+- [ ] Procedural WebAudio only; `M` mutes; mute persisted
+- [ ] `P` / `R` / `M` work; personal best per difficulty persisted
+- [ ] Input is ergonomic (hold-to-sweep, short drags, touch-reachable)
+- [ ] Effects are thematic and varied; key events feel impactful
+- [ ] `hub-preview-<id>.js` registered + `<script>` tag before `hub-shelf.js`
+- [ ] `GAMES` entry in `hub-catalog.js` with a free `key` digit
+- [ ] README: play table, controls table, files, storage table updated
+- [ ] `node --check` clean; headless Chrome load clean (no console errors)
+- [ ] Prettier-formatted; committed and pushed
