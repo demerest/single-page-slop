@@ -17,28 +17,29 @@ catalogue, preview engine, one preview per can, shelf and UI.
 
 Open `index.html` in any browser. That's it — it works from `file://` too.
 
-| Can              | File                | What it is                                                                                                                                                                             |
-| ---------------- | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **SKYWARD**      | `skyward.html`      | One-tap isometric tower stacker. Perfect chains widen the tower back, six biomes, prism rush, endless altitude.                                                                        |
-| **INKFALL**      | `inkfall.html`      | Risograph bullet-hell. 12 waves, 3 bosses, 11 upgrades, graze-to-bomb, and it exports your finished run as a PNG.                                                                      |
-| **UNDERCROFT**   | `undercroft.html`   | Medieval procedural-labyrinth roguelite. Your torch is both lantern and hourglass, every depth is dug anew, relics hide in the dead ends — and something down there counts your steps. |
-| **VIA DOLOROSA** | `via-dolorosa.html` | Precision platformer. Twelve chambers of iron teeth, dash and wall-jumps, death in a third of a second — and every death stays painted on the stone.                                   |
-| **CHEZ WOBBLE**  | `chez-wobble.html`  | Balance-physics service sim. One tray, eight courses, a live goose. Walk fast and it wobbles; crawl and the soup gets cold.                                                            |
-| **TRACEWORK**    | `tracework.html`    | Seeded layout puzzle. A fabricated tray of copper tiles where every touching edge must match — route the nets, clear the tray, then blame the seed.                                    |
+| Can              | File                | What it is                                                                                                                                                                                                                      |
+| ---------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **SKYWARD**      | `skyward.html`      | One-tap isometric tower stacker. Perfect chains widen the tower back, six biomes, prism rush, endless altitude.                                                                                                                 |
+| **INKFALL**      | `inkfall.html`      | Risograph bullet-hell. 12 waves, 3 bosses, 11 upgrades, graze-to-bomb, and it exports your finished run as a PNG.                                                                                                               |
+| **UNDERCROFT**   | `undercroft.html`   | Medieval procedural-labyrinth roguelite. Your torch is both lantern and hourglass, every depth is dug anew, relics hide in the dead ends — and something down there counts your steps.                                          |
+| **VIA DOLOROSA** | `via-dolorosa.html` | Precision platformer. Twelve chambers of iron teeth, dash and wall-jumps, death in a third of a second — and every death stays painted on the stone.                                                                            |
+| **CHEZ WOBBLE**  | `chez-wobble.html`  | Balance-physics service sim. One tray, eight courses, a live goose. Walk fast and it wobbles; crawl and the soup gets cold.                                                                                                     |
+| **TRACEWORK**    | `tracework.html`    | Seeded layout puzzle. A fabricated tray of copper tiles where every touching edge must match — route the nets, clear the tray, then blame the seed.                                                                             |
+| **REEL SLOP**    | `reel-slop.html`    | One-button tension fishing inside the vat. Charge the cast into one of three depth bands, set the hook the instant it bites, then hold-and-release through the fish's runs — and haul in one of 34 things that should not bite. |
 
 Every game keeps a personal best per difficulty (and a mute preference) in
 `localStorage`.
 
 ### Controls
 
-|                        | SKYWARD                       | INKFALL                                                                  | UNDERCROFT                        | VIA DOLOROSA                | CHEZ WOBBLE           | TRACEWORK                              |
-| ---------------------- | ----------------------------- | ------------------------------------------------------------------------ | --------------------------------- | --------------------------- | --------------------- | -------------------------------------- |
-| Move / act             | `Space` / click / tap to drop | mouse, drag, or `WASD` / arrows                                          | `WASD` / arrows / tap a lit stone | `A` `D` move · `Space` jump | `A` `D` shuffle       | `1` `2` `3` pick tile · click to place |
-| Special                | —                             | auto-fire · `Space` / right-click = splatter bomb · hold `Shift` = focus | hold `Space` = raise torch        | `Shift` = dash              | hold `Space` = steady | `R` rotate · `X` salvage               |
-| Board / upgrades       | —                             | `1` `2` `3` pick upgrade                                                 | —                                 | —                           | —                     | drag = pan · wheel = zoom              |
-| Pause / restart / mute | `P` / `R` / `M`               | `P` / `R` / `M`                                                          | `P` / `R` / `M`                   | `P` / `R` / `M`             | `P` / `R` / `M`       | `P` / `N`, `R` / `M`                   |
+|                        | SKYWARD                       | INKFALL                                                                  | UNDERCROFT                        | VIA DOLOROSA                | CHEZ WOBBLE           | TRACEWORK                              | REEL SLOP                                                   |
+| ---------------------- | ----------------------------- | ------------------------------------------------------------------------ | --------------------------------- | --------------------------- | --------------------- | -------------------------------------- | ----------------------------------------------------------- |
+| Move / act             | `Space` / click / tap to drop | mouse, drag, or `WASD` / arrows                                          | `WASD` / arrows / tap a lit stone | `A` `D` move · `Space` jump | `A` `D` shuffle       | `1` `2` `3` pick tile · click to place | hold to charge · release to cast · tap the instant it bites |
+| Special                | —                             | auto-fire · `Space` / right-click = splatter bomb · hold `Shift` = focus | hold `Space` = raise torch        | `Shift` = dash              | hold `Space` = steady | `R` rotate · `X` salvage               | hold to reel · release to rest — let go when it RUNS        |
+| Board / upgrades       | —                             | `1` `2` `3` pick upgrade                                                 | —                                 | —                           | —                     | drag = pan · wheel = zoom              | —                                                           |
+| Pause / restart / mute | `P` / `R` / `M`               | `P` / `R` / `M`                                                          | `P` / `R` / `M`                   | `P` / `R` / `M`             | `P` / `R` / `M`       | `P` / `N`, `R` / `M`                   | `P` / `R` / `M`                                             |
 
-**Hub shortcuts:** `R` random game · `1`–`6` launch a can · `M` mute UI sound · `Esc` close menu
+**Hub shortcuts:** `R` random game · `1`–`7` launch a can · `M` mute UI sound · `Esc` close menu
 
 ---
 
@@ -71,6 +72,9 @@ chez-wobble.js    chez-wobble scripts
 tracework.html    game 06
 tracework.css     tracework styles
 tracework.js      tracework scripts
+reel-slop.html    game 07
+reel-slop.css     reel-slop styles
+reel-slop.js      reel-slop scripts
 README.md         you are here
 ```
 
@@ -90,7 +94,7 @@ GAMES.push({
   title: "SNAKE OIL",
   href: "snake-oil.html",
   preview: "none", // a registered preview id, or "none" → fallback label
-  key: "7", // keyboard shortcut on the hub (1–6 taken)
+  key: "8", // keyboard shortcut on the hub (1–7 taken)
   badge: "NEW BATCH",
   kind: "ARCADE · ONE BUTTON",
   line: "One sentence that sells the whole thing.",
@@ -140,3 +144,4 @@ machine. Clear your site data and it is all gone.
 | `via.diff` · `via.rec` · `via.unlocked` · `via.bestRun` · `via.muted`                | `via-dolorosa.js`                     | difficulty · per-station bests (time, deaths) · unlocked stations · best run per difficulty · mute |
 | `wobble.diff` · `wobble.best` · `wobble.muted`                                       | `chez-wobble.js`                      | difficulty · best service · mute                                                                   |
 | `trace.diff` · `trace.best` · `trace.muted`                                          | `tracework.js`                        | difficulty · best boards (score + seed) · mute                                                     |
+| `reelslop.diff` · `reelslop.best` · `reelslop.muted`                                 | `reel-slop.js`                        | difficulty · per-difficulty bests · mute                                                           |

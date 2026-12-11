@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0d0618" />
+    <title>REEL SLOP — one-button fishing inside the vat</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fontsource/lilita-one/400.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fontsource/space-mono/400.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fontsource/space-mono/700.css"
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230d0618'/><path d='M2 18h28v12H2z' fill='%230e4a41'/><path d='M2 18c4-2 8 2 14 0s8-2 14 0' stroke='%2319ffd0' stroke-width='2' fill='none'/><circle cx='16' cy='14' r='4' fill='%23ff5c7a'/><path d='M16 10V6' stroke='%23f4ead8' stroke-width='2'/></svg>"
+    />
+    <link rel="stylesheet" href="reel-slop.css" />
+  </head>
+  <body data-state="menu">
+    <header id="top">
+      <a
+        class="mark"
+        href="#"
+        id="mark"
+        aria-label="Reel Slop — back to the menu"
+      >
+        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect
+            x="1"
+            y="1"
+            width="30"
+            height="30"
+            stroke="#19ffd0"
+            stroke-width="1.4"
+            opacity=".5"
+          />
+          <path d="M3 20h26v10H3z" fill="#0e4a41" />
+          <path
+            d="M3 20c4-2.5 8 2.5 13 0s9-2.5 13 0"
+            stroke="#19ffd0"
+            stroke-width="1.8"
+          />
+          <circle cx="16" cy="13" r="4.4" fill="#ff5c7a" />
+          <path d="M16 13V6.5" stroke="#f4ead8" stroke-width="2" />
+          <circle cx="16" cy="5.4" r="1.6" fill="#ffb43d" />
+        </svg>
+        <span><b>REEL SLOP</b><s>BATCH 006 · THE VAT</s></span>
+      </a>
+      <div class="gauges">
+        <div class="g score"><u>SCORE</u><b id="scoreVal">0</b></div>
+        <div class="g lines">
+          <u>LINES</u><b id="linesVal"><i></i><i></i><i></i></b>
+        </div>
+        <div class="g streak" id="streakG">
+          <u>STREAK</u><b id="streakVal">×1.0</b>
+        </div>
+        <div class="g best"><u>BEST</u><b id="bestVal">0</b></div>
+      </div>
+      <div class="tools">
+        <button
+          id="btnSound"
+          class="tool"
+          data-on="true"
+          aria-label="Mute sound"
+        >
+          <svg
+            class="i-on"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.9"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M4 9v6h4l5 4V5L8 9H4z" />
+            <path d="M16.5 8.6a4.6 4.6 0 0 1 0 6.8" />
+            <path d="M19.2 6a8.4 8.4 0 0 1 0 12" />
+          </svg>
+          <svg
+            class="i-off"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.9"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M4 9v6h4l5 4V5L8 9H4z" />
+            <path d="M17 9.5l4.5 5M21.5 9.5l-4.5 5" />
+          </svg>
+        </button>
+        <button
+          id="btnPause"
+          class="tool"
+          data-paused="false"
+          aria-label="Pause"
+        >
+          <svg
+            class="i-pause"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.1"
+            stroke-linecap="round"
+          >
+            <path d="M9 5v14M15 5v14" />
+          </svg>
+          <svg class="i-play" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M8 5l11 7-11 7z" />
+          </svg>
+        </button>
+        <button id="btnRestart" class="tool" aria-label="Restart run">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.9"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M20.5 12a8.5 8.5 0 1 1-2.6-6.1" />
+            <path d="M20.5 4v5h-5" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="stage">
+      <canvas id="sea"></canvas>
+      <div id="phint" aria-hidden="true"></div>
+      <div id="toast" role="status"></div>
+    </main>
+
+    <div id="catchCard" aria-live="polite">
+      <div class="cc-top">
+        <span class="cc-rar" id="ccRar">COMMON</span
+        ><span class="cc-pts" id="ccPts">+0</span>
+      </div>
+      <h3 id="ccName">—</h3>
+      <p id="ccFlav">—</p>
+      <div class="cc-foot">
+        <span id="ccBand">SHALLOWS</span><span>TAP TO KEEP FISHING</span>
+      </div>
+    </div>
+
+    <section class="ov on" id="menu" aria-label="Main menu">
+      <div class="card">
+        <div class="eyebrow">BATCH 006 · STRAIGHT FROM THE VAT</div>
+        <h1 class="big">REEL SLOP</h1>
+        <p class="lede">
+          The vat is ninety percent slop and ten percent things that should not
+          bite. You have one rod, a number of lines equal to your optimism, and
+          a bucket with no bottom. <b>Cast far for the deep</b> — the deep has
+          standards, and it bites back.
+        </p>
+        <div class="diffs" id="diffs">
+          <button class="diff" data-diff="chum" aria-pressed="false">
+            <b>CHUM</b><span>4 lines · forgiving tension · generous bites</span>
+            <em id="bestChum">no log yet</em>
+          </button>
+          <button class="diff" data-diff="bait" aria-pressed="true">
+            <b>BAIT</b><span>3 lines · honest tension · sharp bites</span>
+            <em id="bestBait">no log yet</em>
+          </button>
+          <button class="diff" data-diff="legend" aria-pressed="false">
+            <b>LEGEND</b
+            ><span>3 lines · brutal tension · blink-and-miss bites</span>
+            <em id="bestLegend">no log yet</em>
+          </button>
+        </div>
+        <div class="keys">
+          <div><kbd>HOLD</kbd> Space / hold the screen — charge the cast</div>
+          <div>
+            <kbd>RELEASE</kbd> to cast · <kbd>TAP</kbd> the instant it bites
+          </div>
+          <div>
+            <kbd>HOLD</kbd> reel · <kbd>RELEASE</kbd> rest ·
+            <b>release when it RUNS</b> (it flashes)
+          </div>
+          <div>
+            <kbd>P</kbd> pause · <kbd>R</kbd> restart · <kbd>M</kbd> mute
+          </div>
+        </div>
+        <div class="acts">
+          <button class="btn solid" id="btnStart">
+            CAST OFF <kbd>SPACE</kbd>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="ov" id="pause" aria-label="Paused" aria-hidden="true">
+      <div class="card">
+        <div class="eyebrow">LINE HALTED</div>
+        <h2 class="big sm">THE VAT WAITS</h2>
+        <div class="rows">
+          <div class="row">
+            <span>SCORE</span><span class="dots"></span><b id="pScore">0</b>
+          </div>
+          <div class="row">
+            <span>LINES LEFT</span><span class="dots"></span
+            ><b id="pLines">3</b>
+          </div>
+          <div class="row">
+            <span>CAUGHT</span><span class="dots"></span><b id="pCaught">0</b>
+          </div>
+        </div>
+        <div class="acts">
+          <button class="btn solid" id="btnResume">RESUME <kbd>P</kbd></button>
+          <button class="btn ghost" id="btnPRestart">RESTART RUN</button>
+          <button class="btn ghost" id="btnPMenu">THE MENU</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="ov" id="result" aria-label="Run report" aria-hidden="true">
+      <div class="card">
+        <div class="eyebrow">THE VAT COLLECTS</div>
+        <h2 class="big sm">OUT OF LINES</h2>
+        <p class="lede" id="rLede">The bucket holds what the bucket holds.</p>
+        <div class="rows">
+          <div class="row hi">
+            <span>SCORE</span><span class="dots"></span><b id="rScore">0</b>
+          </div>
+          <div class="row">
+            <span>CAUGHT</span><span class="dots"></span><b id="rCaught">0</b>
+          </div>
+          <div class="row">
+            <span>BEST CATCH</span><span class="dots"></span
+            ><b id="rBestCatch">—</b>
+          </div>
+          <div class="row">
+            <span>DEEPEST CAST</span><span class="dots"></span
+            ><b id="rDeep">—</b>
+          </div>
+          <div class="row">
+            <span>BEST · THIS SETTING</span><span class="dots"></span
+            ><b id="rBest">0</b>
+          </div>
+        </div>
+        <div class="record" id="rRecord" hidden>NEW VAT RECORD</div>
+        <div class="acts">
+          <button class="btn solid" id="btnAgain">
+            CAST AGAIN <kbd>R</kbd>
+          </button>
+          <button class="btn ghost" id="btnRMenu">THE MENU</button>
+        </div>
+      </div>
+    </section>
+
+    <noscript
+      ><div class="ns">
+        <b>JavaScript is required.</b> The vat is full, the rod is ready, and
+        none of it can happen without it.
+      </div></noscript
+    >
+
+    <script src="reel-slop.js"></script>
+  </body>
+</html>
