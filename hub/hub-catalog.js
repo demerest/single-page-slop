@@ -150,6 +150,22 @@ var GAMES = [
     stats: { DOPAMINE: 86, SKILL: 78, REGRET: 55 },
     meta: ["WASD + CLICK", "RING-OUTS ×3", "3 DIFFICULTIES", "CRACKING ICE"],
   },
+  {
+    id: "forgeheart",
+    title: "FORGEHEART",
+    href: "games/forgeheart.html",
+    preview: "forgeheart",
+    key: "0",
+    badge: "FRESH FORGE",
+    kind: "RHYTHM · 4 LANES · PROCEDURAL FORGE",
+    line: "A forge that runs on rhythm: molten billets fall down four chutes, every hit is a hammer strike on the beat — and the heartfire dies when you miss.",
+    acc: "#ff6a00",
+    acc2: "#2ee6c8",
+    shadow: "rgba(255,106,0,.22)",
+    flav: ["#ff6a00", "#ffc233", "#2ee6c8", "#f2e7d5"],
+    stats: { DOPAMINE: 87, SKILL: 92, REGRET: 52 },
+    meta: ["4 KEYS / TAP", "3 FIRES", "LIVE FORGE MUSIC", "ENDLESS"],
+  },
 ];
 var FERMENTING = [
   {
@@ -196,7 +212,7 @@ var FAQ = [
   },
   {
     q: "How do I add a game to the shelf?",
-    a: 'Two calls, and the tile, footer link, source link, product count, keyboard shortcut and random dispenser all update themselves. Register a preview first if you want one, then add the game.<pre><i>// 1. optional: a live preview, same contract as every other tile</i>\nSLOP.registerPreview(<b>"snake-oil"</b>, {\n  init: function(s){ <i>// runs on create AND on every resize</i>\n    s.state = { t: 0 };      <i>// s.ctx, s.w, s.h are ready</i>\n  },\n  draw: function(s, dt){    <i>// one frame, only while visible</i>\n    s.ctx.fillStyle = <b>"#10160a"</b>;\n    s.ctx.fillRect(0, 0, s.w, s.h);\n  }\n});\n\n<i>// 2. the can itself</i>\nSLOP.addGame({\n  id: <b>"snake-oil"</b>, title: <b>"SNAKE OIL"</b>, href: <b>"games/snake-oil.html"</b>,\n  preview: <b>"snake-oil"</b>, key: <b>"8"</b>, badge: <b>"NEW BATCH"</b>,\n  kind: <b>"ARCADE · ONE BUTTON"</b>,\n  line: <b>"One sentence that sells the whole thing."</b>,\n  acc: <b>"#ffb020"</b>, acc2: <b>"#ff2d6f"</b>, shadow: <b>"rgba(255,176,32,.22)"</b>,\n  flav: [<b>"#ffb020"</b>,<b>"#ff2d6f"</b>,<b>"#2de1ff"</b>,<b>"#b8ff2e"</b>],\n  stats: { DOPAMINE: 70, SKILL: 55, REGRET: 80 },\n  meta: [<b>"1 BUTTON"</b>,<b>"~2 MIN RUNS"</b>]\n});</pre>Omit <code>preview</code> (or point it at an unregistered id) and the tile falls back to the built-in <code>none</code> label. Registered ids: <code>skyward</code>, <code>inkfall</code>, <code>undercroft</code>, <code>via</code>, <code>wobble</code>, <code>tracework</code>, <code>reel-slop</code>, <code>hexwright</code>, <code>coldfront</code>, <code>vat</code>, <code>none</code>. Odd product counts automatically promote the newest can to a full-width feature tile, so the grid never leaves a hole.',
+    a: 'Two calls, and the tile, footer link, source link, product count, keyboard shortcut and random dispenser all update themselves. Register a preview first if you want one, then add the game.<pre><i>// 1. optional: a live preview, same contract as every other tile</i>\nSLOP.registerPreview(<b>"snake-oil"</b>, {\n  init: function(s){ <i>// runs on create AND on every resize</i>\n    s.state = { t: 0 };      <i>// s.ctx, s.w, s.h are ready</i>\n  },\n  draw: function(s, dt){    <i>// one frame, only while visible</i>\n    s.ctx.fillStyle = <b>"#10160a"</b>;\n    s.ctx.fillRect(0, 0, s.w, s.h);\n  }\n});\n\n<i>// 2. the can itself</i>\nSLOP.addGame({\n  id: <b>"snake-oil"</b>, title: <b>"SNAKE OIL"</b>, href: <b>"games/snake-oil.html"</b>,\n  preview: <b>"snake-oil"</b>, key: <b>"8"</b>, badge: <b>"NEW BATCH"</b>,\n  kind: <b>"ARCADE · ONE BUTTON"</b>,\n  line: <b>"One sentence that sells the whole thing."</b>,\n  acc: <b>"#ffb020"</b>, acc2: <b>"#ff2d6f"</b>, shadow: <b>"rgba(255,176,32,.22)"</b>,\n  flav: [<b>"#ffb020"</b>,<b>"#ff2d6f"</b>,<b>"#2de1ff"</b>,<b>"#b8ff2e"</b>],\n  stats: { DOPAMINE: 70, SKILL: 55, REGRET: 80 },\n  meta: [<b>"1 BUTTON"</b>,<b>"~2 MIN RUNS"</b>]\n});</pre>Omit <code>preview</code> (or point it at an unregistered id) and the tile falls back to the built-in <code>none</code> label. Registered ids: <code>skyward</code>, <code>inkfall</code>, <code>undercroft</code>, <code>via</code>, <code>wobble</code>, <code>tracework</code>, <code>reel-slop</code>, <code>hexwright</code>, <code>coldfront</code>, <code>forgeheart</code>, <code>vat</code>, <code>none</code>. Odd product counts automatically promote the newest can to a full-width feature tile, so the grid never leaves a hole.',
   },
   {
     q: "Are you tracking me?",

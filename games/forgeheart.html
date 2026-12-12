@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#100a06" />
+    <title>FORGEHEART — four-lane rhythm forge</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fontsource/bungee/400.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fontsource/space-mono/400.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fontsource/space-mono/700.css"
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23100a06'/><path d='M5 19h22l-4 5H9z' fill='%23ff6a00'/><rect x='12' y='24' width='8' height='4' fill='%23b34700'/><circle cx='16' cy='11' r='4' fill='%23ffc233'/><circle cx='23' cy='7' r='2' fill='%232ee6c8'/></svg>"
+    />
+    <link rel="stylesheet" href="forgeheart.css" />
+  </head>
+  <body data-state="menu">
+    <header id="top">
+      <a
+        class="mark"
+        href="#"
+        id="mark"
+        aria-label="Forgeheart — back to the menu"
+      >
+        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect
+            x="1"
+            y="1"
+            width="30"
+            height="30"
+            stroke="#ff6a00"
+            stroke-width="1.4"
+            opacity=".5"
+          />
+          <path d="M5 18h22l-4 5H9z" fill="#ff6a00" />
+          <rect x="12" y="23" width="8" height="4" fill="#b34700" />
+          <circle cx="15" cy="10" r="4" fill="#ffc233" />
+          <circle cx="15" cy="10" r="1.6" fill="#fff3d6" />
+          <circle cx="23.5" cy="7.5" r="1.8" fill="#2ee6c8" />
+        </svg>
+        <span><b>FORGEHEART</b><s>BATCH 006 · THE FIRE</s></span>
+      </a>
+      <div class="gauges">
+        <div class="g score"><u>SCORE</u><b id="scoreVal">0</b></div>
+        <div class="g combo" id="comboG">
+          <u>COMBO</u><b id="comboVal">0</b>
+        </div>
+        <div class="g fire">
+          <u>FIRE</u><b><i id="fireFill"></i></b>
+        </div>
+        <div class="g best"><u>BEST</u><b id="bestVal">0</b></div>
+      </div>
+      <div class="tools">
+        <button
+          id="btnSound"
+          class="tool"
+          data-on="true"
+          aria-label="Mute sound"
+        >
+          <svg
+            class="i-on"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.9"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M4 9v6h4l5 4V5L8 9H4z" />
+            <path d="M16.5 8.6a4.6 4.6 0 0 1 0 6.8" />
+            <path d="M19.2 6a8.4 8.4 0 0 1 0 12" />
+          </svg>
+          <svg
+            class="i-off"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.9"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M4 9v6h4l5 4V5L8 9H4z" />
+            <path d="M17 9.5l4.5 5M21.5 9.5l-4.5 5" />
+          </svg>
+        </button>
+        <button
+          id="btnPause"
+          class="tool"
+          data-paused="false"
+          aria-label="Pause"
+        >
+          <svg
+            class="i-pause"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.1"
+            stroke-linecap="round"
+          >
+            <path d="M9 5v14M15 5v14" />
+          </svg>
+          <svg class="i-play" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M8 5l11 7-11 7z" />
+          </svg>
+        </button>
+        <button id="btnRestart" class="tool" aria-label="Restart run">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.9"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M20.5 12a8.5 8.5 0 1 1-2.6-6.1" />
+            <path d="M20.5 4v5h-5" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="stage">
+      <canvas id="forge"></canvas>
+      <div id="phint" aria-hidden="true"></div>
+      <div id="toast" role="status"></div>
+    </main>
+
+    <section class="ov on" id="menu" aria-label="Main menu">
+      <div class="card">
+        <div class="eyebrow">BATCH 006 · STRAIGHT FROM THE FIRES</div>
+        <h1 class="big">FORGEHEART</h1>
+        <p class="lede">
+          This forge runs on rhythm. Molten billets drop down four chutes and
+          land on the anvil ports <b>on the beat</b> — every hit is a hammer
+          strike, every strike feeds the heartfire, and the tune itself is your
+          reward. Miss, and the fire starts eating its own.
+        </p>
+        <div class="diffs" id="diffs">
+          <button class="diff" data-diff="ember" aria-pressed="false">
+            <b>EMBER</b><span>slow burn · wide windows · gentle drain</span>
+            <em id="bestEmber">no log yet</em>
+          </button>
+          <button class="diff" data-diff="roaring" aria-pressed="true">
+            <b>ROARING</b><span>honest tempo · real drain · sharper heat</span>
+            <em id="bestRoaring">no log yet</em>
+          </button>
+          <button class="diff" data-diff="inferno" aria-pressed="false">
+            <b>INFERNO</b
+            ><span>fast billets · tight windows · the fire hungers</span>
+            <em id="bestInferno">no log yet</em>
+          </button>
+        </div>
+        <div class="keys">
+          <div>
+            <kbd>D</kbd> <kbd>F</kbd> <kbd>J</kbd> <kbd>K</kbd> strike the four
+            lanes · arrows work too
+          </div>
+          <div>
+            <kbd>TAP</kbd> a lane on touch screens — strike when the billet
+            covers the port
+          </div>
+          <div>
+            <kbd>P</kbd> pause · <kbd>R</kbd> restart · <kbd>M</kbd> mute
+          </div>
+        </div>
+        <div class="acts">
+          <button class="btn solid" id="btnStart">
+            STOKE THE FIRE <kbd>SPACE</kbd>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="ov" id="pause" aria-label="Paused" aria-hidden="true">
+      <div class="card">
+        <div class="eyebrow">HAMMERS DOWN</div>
+        <h2 class="big sm">THE FIRE WAITS</h2>
+        <div class="rows">
+          <div class="row">
+            <span>SCORE</span><span class="dots"></span><b id="pScore">0</b>
+          </div>
+          <div class="row">
+            <span>COMBO</span><span class="dots"></span><b id="pCombo">0</b>
+          </div>
+          <div class="row">
+            <span>STAGE</span><span class="dots"></span><b id="pStage">1</b>
+          </div>
+        </div>
+        <div class="acts">
+          <button class="btn solid" id="btnResume">RESUME <kbd>P</kbd></button>
+          <button class="btn ghost" id="btnPRestart">RESTART RUN</button>
+          <button class="btn ghost" id="btnPMenu">THE MENU</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="ov" id="result" aria-label="Run report" aria-hidden="true">
+      <div class="card">
+        <div class="eyebrow">THE FIRE WENT OUT</div>
+        <h2 class="big sm">COOLED</h2>
+        <p class="lede" id="rLede">
+          The billets stack up cold. The forge keeps your score and your shame.
+        </p>
+        <div class="rows">
+          <div class="row hi">
+            <span>SCORE</span><span class="dots"></span><b id="rScore">0</b>
+          </div>
+          <div class="row">
+            <span>MAX COMBO</span><span class="dots"></span><b id="rCombo">0</b>
+          </div>
+          <div class="row">
+            <span>FORGED</span><span class="dots"></span><b id="rForged">0</b>
+          </div>
+          <div class="row">
+            <span>PERFECTS</span><span class="dots"></span
+            ><b id="rPerfect">0</b>
+          </div>
+          <div class="row">
+            <span>STAGE REACHED</span><span class="dots"></span
+            ><b id="rStage">1</b>
+          </div>
+          <div class="row">
+            <span>BEST · THIS FIRE</span><span class="dots"></span
+            ><b id="rBest">0</b>
+          </div>
+        </div>
+        <div class="record" id="rRecord" hidden>NEW RECORD</div>
+        <div class="acts">
+          <button class="btn solid" id="btnAgain">RE-STOKE <kbd>R</kbd></button>
+          <button class="btn ghost" id="btnRMenu">THE MENU</button>
+        </div>
+      </div>
+    </section>
+
+    <noscript
+      ><div class="ns">
+        <b>JavaScript is required.</b> The forge is stoked, the billets are hot,
+        and none of it can happen without it.
+      </div></noscript
+    >
+
+    <script src="forgeheart.js"></script>
+  </body>
+</html>
