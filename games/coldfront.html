@@ -1,0 +1,270 @@
+<!doctype html>
+<!--
+  COLD FRONT — game 09. Isometric knockback brawler on a cracking ice lake.
+
+  HUB WIRING (see GAME-GUIDE.md):
+  SLOP.registerPreview("coldfront", { init(s){...}, draw(s,dt){...} });
+  SLOP.addGame({ id:"coldfront", title:"COLD FRONT", href:"coldfront.html",
+    preview:"coldfront", key:"9", ... });
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#071a2b" />
+    <title>COLD FRONT — shove the rivals off the ice</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fontsource/chakra-petch/400.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fontsource/chakra-petch/600.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fontsource/chakra-petch/700.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fontsource/share-tech-mono/400.css"
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230a1d30'/><path d='M16 6l8 5-8 5-8-5z' fill='%237fd4ff'/><path d='M16 16l8 5-8 5-8-5z' fill='%23dff4ff' opacity='.7'/></svg>"
+    />
+    <link rel="stylesheet" href="coldfront.css" />
+  </head>
+  <body data-state="menu">
+    <div class="room" aria-hidden="true"></div>
+
+    <header id="top">
+      <a class="mark" href="#" aria-label="Cold Front">
+        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path
+            d="M16 3l6 4-6 4-6-4z"
+            fill="#7fd4ff"
+            stroke="#dff4ff"
+            stroke-width="1"
+          />
+          <path
+            d="M16 11l6 4-6 4-6-4z"
+            fill="#dff4ff"
+            opacity=".55"
+            stroke="#7fd4ff"
+            stroke-width="1"
+          />
+          <path
+            d="M16 19l6 4-6 4-6-4z"
+            fill="#123a5c"
+            stroke="#7fd4ff"
+            stroke-width="1"
+          />
+          <path d="M4 16l6-4M28 16l-6-4" stroke="#ff5470" stroke-width="1.6" />
+        </svg>
+        <span><b>COLD FRONT</b><s>REV. A · LAKE KNOCKOUT</s></span>
+      </a>
+      <div class="gauges">
+        <div class="g score"><u>SCORE</u><b id="scoreVal">0</b></div>
+        <div class="g front">
+          <u>FRONT</u><b id="frontVal">1</b>
+          <div class="ftrack"><i id="frontFill"></i></div>
+        </div>
+        <div class="g hearts"><u>HEARTS</u><b id="hearts"></b></div>
+      </div>
+      <div class="tools">
+        <button
+          id="btnSound"
+          class="tool"
+          data-on="true"
+          aria-label="Mute sound"
+        >
+          <svg
+            class="i-on"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.9"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M4 9v6h4l5 4V5L8 9H4z" />
+            <path d="M16.5 8.6a4.6 4.6 0 0 1 0 6.8" />
+            <path d="M19.2 6a8.4 8.4 0 0 1 0 12" />
+          </svg>
+          <svg
+            class="i-off"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.9"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M4 9v6h4l5 4V5L8 9H4z" />
+            <path d="M17 9.5l4.5 5M21.5 9.5l-4.5 5" />
+          </svg>
+        </button>
+        <button id="btnPause" class="tool" aria-label="Pause">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.1"
+            stroke-linecap="round"
+          >
+            <path d="M9 5v14M15 5v14" />
+          </svg>
+        </button>
+        <button id="btnRestart" class="tool" aria-label="Restart">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.9"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M20.5 12a8.5 8.5 0 1 1-2.6-6.1" />
+            <path d="M20.5 4v5h-5" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="stage">
+      <canvas id="board"></canvas>
+      <div class="stage-tag">LAKE 09 · ICE REPORT: FAILING</div>
+      <div class="combo" id="comboWrap"><b id="comboN">×2</b> COMBO</div>
+      <div class="touchhint">DRAG TO SKATE · TAP TO SHOVE</div>
+    </main>
+
+    <section class="ov on" id="menu" aria-label="Main menu">
+      <div class="card">
+        <span class="fid a"></span><span class="fid b"></span
+        ><span class="fid c"></span><span class="fid d"></span>
+        <div class="eyebrow">JOB ORDER · ISOMETRIC KNOCKBACK BRAWL</div>
+        <h1 class="big">COLD FRONT</h1>
+        <p class="lede">
+          A <b>circular ice lake</b> and every rival who wants your spot on it.
+          <b>Dash-shove</b> them until they slide off the edge — a
+          <span class="a">ring-out is worth triple</span> and chains your
+          <span class="a">combo</span>. Your own shoves crack the ice, gusts
+          from each new <b>front</b> crack the rim, and cracked tiles swallow
+          whoever lingers. Fall in the water and the front has won.
+        </p>
+        <div class="rule"></div>
+        <div class="diffs" id="diffs">
+          <button class="diff" data-diff="thaw" aria-pressed="false">
+            <b>THAW</b><span>4 hearts · slow rivals<br />gentle fronts</span>
+          </button>
+          <button class="diff" data-diff="blue" aria-pressed="true">
+            <b>BLUE HOUR</b
+            ><span>3 hearts · the real front<br />balanced ice</span>
+          </button>
+          <button class="diff" data-diff="whiteout" aria-pressed="false">
+            <b>WHITEOUT</b><span>3 hearts · fast, dense<br />brittle rim</span>
+          </button>
+        </div>
+        <div class="best"><u>BEST ON THIS FRONT</u><b id="menuBest">0</b></div>
+        <div class="acts">
+          <button class="btn" id="btnStart">SKATE OUT <kbd>SPACE</kbd></button>
+        </div>
+        <div class="keys">
+          <div>
+            <kbd>WASD</kbd> skate · <kbd>CLICK</kbd>/<kbd>TAP</kbd> dash-shove
+          </div>
+          <div>
+            Ring-outs score <b>×3</b> and chain combos — shove fast rivals
+            toward each other
+          </div>
+          <div>
+            <kbd>P</kbd> pause · <kbd>R</kbd> restart · <kbd>M</kbd> mute
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ov" id="pause" aria-label="Paused" aria-hidden="true">
+      <div class="card">
+        <span class="fid a"></span><span class="fid b"></span
+        ><span class="fid c"></span><span class="fid d"></span>
+        <div class="eyebrow">FRONT HALTED</div>
+        <h2 class="big sm">SKATE PAUSED</h2>
+        <div class="rows">
+          <div class="row">
+            <span>SCORE</span><span class="dots"></span><b id="pScore">0</b>
+          </div>
+          <div class="row">
+            <span>RING-OUTS</span><span class="dots"></span><b id="pRing">0</b>
+          </div>
+          <div class="row">
+            <span>FRONT</span><span class="dots"></span><b id="pFront">1</b>
+          </div>
+        </div>
+        <div class="acts">
+          <button class="btn" id="btnResume">RESUME <kbd>P</kbd></button>
+          <button class="btn ghost" id="btnPRestart">RESTART</button>
+          <button class="btn ghost" id="btnPMenu">JOB ORDER</button>
+        </div>
+      </div>
+    </section>
+
+    <section
+      class="ov"
+      id="result"
+      aria-label="Expedition report"
+      aria-hidden="true"
+    >
+      <div class="card">
+        <span class="fid a"></span><span class="fid b"></span
+        ><span class="fid c"></span><span class="fid d"></span>
+        <div class="eyebrow" id="rCause">THE LAKE COLLECTS</div>
+        <h2 class="big sm" id="rTitle">FROZEN OUT</h2>
+        <div class="rows">
+          <div class="row hi">
+            <span>SCORE</span><span class="dots"></span><b id="rScore">0</b>
+          </div>
+          <div class="row">
+            <span>RING-OUTS</span><span class="dots"></span><b id="rRing">0</b>
+          </div>
+          <div class="row">
+            <span>SHATTERED</span><span class="dots"></span
+            ><b id="rShatter">0</b>
+          </div>
+          <div class="row">
+            <span>BEST COMBO</span><span class="dots"></span
+            ><b id="rCombo">0</b>
+          </div>
+          <div class="row">
+            <span>FRONTS SURVIVED</span><span class="dots"></span
+            ><b id="rFront">0</b>
+          </div>
+          <div class="row">
+            <span>FRONT RUN</span><span class="dots"></span><b id="rDiff">—</b>
+          </div>
+        </div>
+        <div class="best" style="margin-top: 14px">
+          <u>BEST ON THIS FRONT</u><b id="rBest">0</b><em id="rNew"></em>
+        </div>
+        <div class="acts">
+          <button class="btn" id="btnAgain">
+            SKATE AGAIN <kbd>SPACE</kbd>
+          </button>
+          <button class="btn ghost" id="btnRMenu">JOB ORDER</button>
+        </div>
+      </div>
+    </section>
+
+    <noscript
+      ><div class="ns">
+        <b>JavaScript is required.</b> The lake is not frozen yet.
+      </div></noscript
+    >
+
+    <script src="coldfront.js"></script>
+  </body>
+</html>

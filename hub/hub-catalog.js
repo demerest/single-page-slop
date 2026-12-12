@@ -134,6 +134,22 @@ var GAMES = [
     stats: { DOPAMINE: 84, SKILL: 81, REGRET: 62 },
     meta: ["DRAW / TRACE", "3 RITES", "5 VISITORS", "ENDLESS"],
   },
+  {
+    id: "coldfront",
+    title: "COLD FRONT",
+    href: "games/coldfront.html",
+    preview: "coldfront",
+    key: "9",
+    badge: "FRESH ICE",
+    kind: "ISOMETRIC · KNOCKBACK BRAWL · CRACKING ICE",
+    line: "A circular ice lake and every rival who wants your spot on it. Dash-shove them off the edge for triple points while the front cracks the rim and the lake swallows whoever lingers.",
+    acc: "#7fd4ff",
+    acc2: "#ff5470",
+    shadow: "rgba(127,212,255,.22)",
+    flav: ["#7fd4ff", "#ff5470", "#ffd166", "#7cffb2"],
+    stats: { DOPAMINE: 86, SKILL: 78, REGRET: 55 },
+    meta: ["WASD + CLICK", "RING-OUTS ×3", "3 DIFFICULTIES", "CRACKING ICE"],
+  },
 ];
 var FERMENTING = [
   {
@@ -176,11 +192,11 @@ var FAQ = [
   },
   {
     q: "Are the tile previews videos?",
-    a: "No. Every label on the shelf is a live canvas running a miniature of that game's own renderer — the same isometric maths, the same risograph paper, the same torch falloff and line-of-sight, the same spike geometry and accumulating blood, the same tray physics, the same seeded copper generator with a pick-and-place head solving it, the same bobber riding the same wave, and the same chalk circle with a sigil tracing itself seal by seal. They pause when scrolled out of view and all share one animation loop.",
+    a: "No. Every label on the shelf is a live canvas running a miniature of that game's own renderer — the same isometric maths, the same risograph paper, the same torch falloff and line-of-sight, the same spike geometry and accumulating blood, the same tray physics, the same seeded copper generator with a pick-and-place head solving it, the same bobber riding the same wave, the same chalk circle with a sigil tracing itself seal by seal, and the same isometric ice lake where a skater shoves rivals off the rim. They pause when scrolled out of view and all share one animation loop.",
   },
   {
     q: "How do I add a game to the shelf?",
-    a: 'Two calls, and the tile, footer link, source link, product count, keyboard shortcut and random dispenser all update themselves. Register a preview first if you want one, then add the game.<pre><i>// 1. optional: a live preview, same contract as every other tile</i>\nSLOP.registerPreview(<b>"snake-oil"</b>, {\n  init: function(s){ <i>// runs on create AND on every resize</i>\n    s.state = { t: 0 };      <i>// s.ctx, s.w, s.h are ready</i>\n  },\n  draw: function(s, dt){    <i>// one frame, only while visible</i>\n    s.ctx.fillStyle = <b>"#10160a"</b>;\n    s.ctx.fillRect(0, 0, s.w, s.h);\n  }\n});\n\n<i>// 2. the can itself</i>\nSLOP.addGame({\n  id: <b>"snake-oil"</b>, title: <b>"SNAKE OIL"</b>, href: <b>"games/snake-oil.html"</b>,\n  preview: <b>"snake-oil"</b>, key: <b>"8"</b>, badge: <b>"NEW BATCH"</b>,\n  kind: <b>"ARCADE · ONE BUTTON"</b>,\n  line: <b>"One sentence that sells the whole thing."</b>,\n  acc: <b>"#ffb020"</b>, acc2: <b>"#ff2d6f"</b>, shadow: <b>"rgba(255,176,32,.22)"</b>,\n  flav: [<b>"#ffb020"</b>,<b>"#ff2d6f"</b>,<b>"#2de1ff"</b>,<b>"#b8ff2e"</b>],\n  stats: { DOPAMINE: 70, SKILL: 55, REGRET: 80 },\n  meta: [<b>"1 BUTTON"</b>,<b>"~2 MIN RUNS"</b>]\n});</pre>Omit <code>preview</code> (or point it at an unregistered id) and the tile falls back to the built-in <code>none</code> label. Registered ids: <code>skyward</code>, <code>inkfall</code>, <code>undercroft</code>, <code>via</code>, <code>wobble</code>, <code>tracework</code>, <code>reel-slop</code>, <code>hexwright</code>, <code>vat</code>, <code>none</code>. Odd product counts automatically promote the newest can to a full-width feature tile, so the grid never leaves a hole.',
+    a: 'Two calls, and the tile, footer link, source link, product count, keyboard shortcut and random dispenser all update themselves. Register a preview first if you want one, then add the game.<pre><i>// 1. optional: a live preview, same contract as every other tile</i>\nSLOP.registerPreview(<b>"snake-oil"</b>, {\n  init: function(s){ <i>// runs on create AND on every resize</i>\n    s.state = { t: 0 };      <i>// s.ctx, s.w, s.h are ready</i>\n  },\n  draw: function(s, dt){    <i>// one frame, only while visible</i>\n    s.ctx.fillStyle = <b>"#10160a"</b>;\n    s.ctx.fillRect(0, 0, s.w, s.h);\n  }\n});\n\n<i>// 2. the can itself</i>\nSLOP.addGame({\n  id: <b>"snake-oil"</b>, title: <b>"SNAKE OIL"</b>, href: <b>"games/snake-oil.html"</b>,\n  preview: <b>"snake-oil"</b>, key: <b>"8"</b>, badge: <b>"NEW BATCH"</b>,\n  kind: <b>"ARCADE · ONE BUTTON"</b>,\n  line: <b>"One sentence that sells the whole thing."</b>,\n  acc: <b>"#ffb020"</b>, acc2: <b>"#ff2d6f"</b>, shadow: <b>"rgba(255,176,32,.22)"</b>,\n  flav: [<b>"#ffb020"</b>,<b>"#ff2d6f"</b>,<b>"#2de1ff"</b>,<b>"#b8ff2e"</b>],\n  stats: { DOPAMINE: 70, SKILL: 55, REGRET: 80 },\n  meta: [<b>"1 BUTTON"</b>,<b>"~2 MIN RUNS"</b>]\n});</pre>Omit <code>preview</code> (or point it at an unregistered id) and the tile falls back to the built-in <code>none</code> label. Registered ids: <code>skyward</code>, <code>inkfall</code>, <code>undercroft</code>, <code>via</code>, <code>wobble</code>, <code>tracework</code>, <code>reel-slop</code>, <code>hexwright</code>, <code>coldfront</code>, <code>vat</code>, <code>none</code>. Odd product counts automatically promote the newest can to a full-width feature tile, so the grid never leaves a hole.',
   },
   {
     q: "Are you tracking me?",
@@ -192,6 +208,6 @@ var FAQ = [
   },
   {
     q: "A game will not open. What now?",
-    a: "Links are plain relative paths, so each trio must sit in <code>games/</code> with the exact lowercase name — <code>games/skyward.html</code>, <code>games/inkfall.html</code>, <code>games/undercroft.html</code>, <code>games/via-dolorosa.html</code>, <code>games/chez-wobble.html</code>, <code>games/tracework.html</code>, <code>games/reel-slop.html</code>, <code>games/hexwright.html</code>. On GitHub Pages, wait a minute after pushing and hard-refresh. Fonts come from a CDN, so offline the type falls back but the games still run.",
+    a: "Links are plain relative paths, so each trio must sit in <code>games/</code> with the exact lowercase name — <code>games/skyward.html</code>, <code>games/inkfall.html</code>, <code>games/undercroft.html</code>, <code>games/via-dolorosa.html</code>, <code>games/chez-wobble.html</code>, <code>games/tracework.html</code>, <code>games/reel-slop.html</code>, <code>games/hexwright.html</code>, <code>games/coldfront.html</code>. On GitHub Pages, wait a minute after pushing and hard-refresh. Fonts come from a CDN, so offline the type falls back but the games still run.",
   },
 ];

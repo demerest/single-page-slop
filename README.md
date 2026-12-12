@@ -27,20 +27,21 @@ Open `index.html` in any browser. That's it — it works from `file://` too.
 | **TRACEWORK**    | `games/tracework.html`    | Seeded layout puzzle. A fabricated tray of copper tiles where every touching edge must match — route the nets, clear the tray, then blame the seed.                                                                                    |
 | **REEL SLOP**    | `games/reel-slop.html`    | One-button tension fishing inside the vat. Charge the cast into one of three depth bands, set the hook the instant it bites, then hold-and-release through the fish's runs — and haul in one of 34 things that should not bite.        |
 | **HEXWRIGHT**    | `games/hexwright.html`    | Occult draw-to-banish. The dead crawl out of the dark toward your candle circle, each wearing its true name — trace the sigil seal to seal in one unbroken stroke to unmake it, or the name resists and the candles go out one by one. |
+| **COLD FRONT**   | `games/coldfront.html`    | Isometric knockback brawl on a cracking ice lake. Dash-shove rivals off the edge for triple points while each front cracks the rim and the water swallows whoever lingers.                                                             |
 
 Every game keeps a personal best per difficulty (and a mute preference) in
 `localStorage`.
 
 ### Controls
 
-|                        | SKYWARD                       | INKFALL                                                                  | UNDERCROFT                        | VIA DOLOROSA                | CHEZ WOBBLE           | TRACEWORK                              | REEL SLOP                                                   | HEXWRIGHT                                                                                   |
-| ---------------------- | ----------------------------- | ------------------------------------------------------------------------ | --------------------------------- | --------------------------- | --------------------- | -------------------------------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| Move / act             | `Space` / click / tap to drop | mouse, drag, or `WASD` / arrows                                          | `WASD` / arrows / tap a lit stone | `A` `D` move · `Space` jump | `A` `D` shuffle       | `1` `2` `3` pick tile · click to place | hold to charge · release to cast · tap the instant it bites | drag the slate from the glowing seal, seal to seal in one stroke · tap a visitor to mark it |
-| Special                | —                             | auto-fire · `Space` / right-click = splatter bomb · hold `Shift` = focus | hold `Space` = raise torch        | `Shift` = dash              | hold `Space` = steady | `R` rotate · `X` salvage               | hold to reel · release to rest — let go when it RUNS        | —                                                                                           |
-| Board / upgrades       | —                             | `1` `2` `3` pick upgrade                                                 | —                                 | —                           | —                     | drag = pan · wheel = zoom              | —                                                           | —                                                                                           |
-| Pause / restart / mute | `P` / `R` / `M`               | `P` / `R` / `M`                                                          | `P` / `R` / `M`                   | `P` / `R` / `M`             | `P` / `R` / `M`       | `P` / `N`, `R` / `M`                   | `P` / `R` / `M`                                             | `P` / `R` / `M`                                                                             |
+|                        | SKYWARD                       | INKFALL                                                                  | UNDERCROFT                        | VIA DOLOROSA                | CHEZ WOBBLE           | TRACEWORK                              | REEL SLOP                                                   | HEXWRIGHT                                                                                   | COLD FRONT                                      |
+| ---------------------- | ----------------------------- | ------------------------------------------------------------------------ | --------------------------------- | --------------------------- | --------------------- | -------------------------------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| Move / act             | `Space` / click / tap to drop | mouse, drag, or `WASD` / arrows                                          | `WASD` / arrows / tap a lit stone | `A` `D` move · `Space` jump | `A` `D` shuffle       | `1` `2` `3` pick tile · click to place | hold to charge · release to cast · tap the instant it bites | drag the slate from the glowing seal, seal to seal in one stroke · tap a visitor to mark it | `WASD` / arrows to skate                        |
+| Special                | —                             | auto-fire · `Space` / right-click = splatter bomb · hold `Shift` = focus | hold `Space` = raise torch        | `Shift` = dash              | hold `Space` = steady | `R` rotate · `X` salvage               | hold to reel · release to rest — let go when it RUNS        | —                                                                                           | `CLICK` / tap = dash-shove — ring-outs score ×3 |
+| Board / upgrades       | —                             | `1` `2` `3` pick upgrade                                                 | —                                 | —                           | —                     | drag = pan · wheel = zoom              | —                                                           | —                                                                                           | —                                               |
+| Pause / restart / mute | `P` / `R` / `M`               | `P` / `R` / `M`                                                          | `P` / `R` / `M`                   | `P` / `R` / `M`             | `P` / `R` / `M`       | `P` / `N`, `R` / `M`                   | `P` / `R` / `M`                                             | `P` / `R` / `M`                                                                             | `P` / `R` / `M`                                 |
 
-**Hub shortcuts:** `R` random game · `1`–`8` launch a can · `M` mute UI sound · `Esc` close menu
+**Hub shortcuts:** `R` random game · `1`–`9` launch a can · `M` mute UI sound · `Esc` close menu
 
 ---
 
@@ -69,6 +70,7 @@ games/
   tracework.html/.css/.js    game 06
   reel-slop.html/.css/.js    game 07
   hexwright.html/.css/.js    game 08
+  coldfront.html/.css/.js    game 09
 ```
 
 ---
@@ -87,7 +89,7 @@ GAMES.push({
   title: "SNAKE OIL",
   href: "games/snake-oil.html",
   preview: "none", // a registered preview id, or "none" → fallback label
-  key: "9", // keyboard shortcut on the hub (1–8 taken)
+  key: "0", // keyboard shortcut on the hub (1–9 taken)
   badge: "NEW BATCH",
   kind: "ARCADE · ONE BUTTON",
   line: "One sentence that sells the whole thing.",
@@ -139,3 +141,4 @@ machine. Clear your site data and it is all gone.
 | `trace.diff` · `trace.best` · `trace.muted`                                          | `tracework.js`                        | difficulty · best boards (score + seed) · mute                                                     |
 | `reelslop.diff` · `reelslop.best` · `reelslop.muted`                                 | `reel-slop.js`                        | difficulty · per-difficulty bests · mute                                                           |
 | `hexwright.diff` · `hexwright.best` · `hexwright.muted`                              | `hexwright.js`                        | difficulty · per-difficulty bests · mute                                                           |
+| `coldfront.diff` · `coldfront.best` · `coldfront.muted`                              | `coldfront.js`                        | difficulty · per-difficulty bests · mute                                                           |
