@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0a0508" />
+    <title>HEXWRIGHT — trace the true name, unmake the visitor</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fontsource/cinzel/400.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fontsource/cinzel/600.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fontsource/space-mono/400.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fontsource/space-mono/700.css"
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230a0508'/><circle cx='16' cy='15' r='11' fill='none' stroke='%23e8c46a' stroke-width='1.4'/><path d='M19 9L13 15l6 6M13 9l6 6-6 6' fill='none' stroke='%23e8c46a' stroke-width='1.3'/><path d='M16 4v-2M16 28v-2M5 15H3M29 15h-2' stroke='%23b3182a' stroke-width='1.6'/></svg>"
+    />
+    <link rel="stylesheet" href="hexwright.css" />
+  </head>
+  <body data-state="menu">
+    <header id="top">
+      <a
+        class="mark"
+        href="#"
+        id="mark"
+        aria-label="Hexwright — back to the menu"
+      >
+        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <circle cx="16" cy="16" r="13" stroke="#e8c46a" stroke-width="1.2" />
+          <circle
+            cx="16"
+            cy="16"
+            r="9"
+            stroke="#e8c46a"
+            stroke-width="0.7"
+            opacity=".45"
+          />
+          <path
+            d="M20 9.5L12.5 16L20 22.5M12.5 9.5L20 16L12.5 22.5"
+            stroke="#e8c46a"
+            stroke-width="1.1"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M16 3v-2M16 31v-2M3 16H1M31 16h-2"
+            stroke="#b3182a"
+            stroke-width="1.8"
+          />
+          <circle cx="16" cy="16" r="2" fill="#ffe9a8" />
+        </svg>
+        <span><b>HEXWRIGHT</b><s>BATCH 007 · THE VEIL</s></span>
+      </a>
+      <div class="gauges">
+        <div class="g rite"><u>RITE</u><b id="riteVal">I</b></div>
+        <div class="g score"><u>SCORE</u><b id="scoreVal">0</b></div>
+        <div class="g combo" id="comboG">
+          <u>CHAIN</u><b id="comboVal">×1.0</b>
+        </div>
+        <div class="g ward"><u>WARD</u><b id="wardVal"></b></div>
+        <div class="g best"><u>BEST</u><b id="bestVal">0</b></div>
+      </div>
+      <div class="tools">
+        <button
+          id="btnSound"
+          class="tool"
+          data-on="true"
+          aria-label="Mute sound"
+        >
+          <svg
+            class="i-on"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.9"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M4 9v6h4l5 4V5L8 9H4z" />
+            <path d="M16.5 8.6a4.6 4.6 0 0 1 0 6.8" />
+            <path d="M19.2 6a8.4 8.4 0 0 1 0 12" />
+          </svg>
+          <svg
+            class="i-off"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.9"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M4 9v6h4l5 4V5L8 9H4z" />
+            <path d="M17 9.5l4.5 5M21.5 9.5l-4.5 5" />
+          </svg>
+        </button>
+        <button
+          id="btnPause"
+          class="tool"
+          data-paused="false"
+          aria-label="Pause"
+        >
+          <svg
+            class="i-pause"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.1"
+            stroke-linecap="round"
+          >
+            <path d="M9 5v14M15 5v14" />
+          </svg>
+          <svg class="i-play" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M8 5l11 7-11 7z" />
+          </svg>
+        </button>
+        <button id="btnRestart" class="tool" aria-label="Restart rite">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.9"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M20.5 12a8.5 8.5 0 1 1-2.6-6.1" />
+            <path d="M20.5 4v5h-5" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="stage">
+      <canvas id="board"></canvas>
+      <div id="toast" role="status"></div>
+    </main>
+
+    <section class="ov on" id="menu" aria-label="Main menu">
+      <div class="card">
+        <div class="eyebrow">BATCH 007 · DRAWN FROM THE VAT</div>
+        <h1 class="big">HEXWRIGHT</h1>
+        <p class="lede">
+          The dead come up through the floor wearing their true names. You are
+          the hand with the chalk:
+          <b
+            >trace each name from its first seal to its last in one unbroken
+            stroke</b
+          >, and the visitor is unmade. Stray from the line and the name resists
+          while the dark keeps walking.
+        </p>
+        <div class="diffs" id="diffs">
+          <button class="diff" data-diff="novice" aria-pressed="false">
+            <b>NOVICE</b
+            ><span>4 candles · slow visitors · forgiving strokes</span>
+            <em>no rite yet</em>
+          </button>
+          <button class="diff" data-diff="adept" aria-pressed="true">
+            <b>ADEPT</b><span>3 candles · honest visits · exact strokes</span>
+            <em>no rite yet</em>
+          </button>
+          <button class="diff" data-diff="oracle" aria-pressed="false">
+            <b>ORACLE</b><span>2 candles · hungry visitors · thin strokes</span>
+            <em>no rite yet</em>
+          </button>
+        </div>
+        <div class="keys">
+          <div>
+            <kbd>DRAG</kbd> across the covenant slate — seal to seal, one stroke
+          </div>
+          <div>
+            <kbd>TAP</kbd> a visitor to mark it; the nearest is marked for you
+          </div>
+          <div>
+            <kbd>P</kbd> pause · <kbd>R</kbd> restart · <kbd>M</kbd> mute
+          </div>
+        </div>
+        <div class="acts">
+          <button class="btn solid" id="btnStart">
+            BEGIN THE RITE <kbd>SPACE</kbd>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="ov" id="pause" aria-label="Paused" aria-hidden="true">
+      <div class="card">
+        <div class="eyebrow">CHALK SUSPENDED</div>
+        <h2 class="big sm">THE VEIL WAITS</h2>
+        <div class="rows">
+          <div class="row">
+            <span>SCORE</span><span class="dots"></span><b id="pScore">0</b>
+          </div>
+          <div class="row">
+            <span>RITE</span><span class="dots"></span><b id="pRite">I</b>
+          </div>
+          <div class="row">
+            <span>CHAIN</span><span class="dots"></span><b id="pChain">0</b>
+          </div>
+          <div class="row">
+            <span>UNMADE</span><span class="dots"></span><b id="pUnmade">0</b>
+          </div>
+        </div>
+        <div class="acts">
+          <button class="btn solid" id="btnResume">RESUME <kbd>P</kbd></button>
+          <button class="btn ghost" id="btnPRestart">RESTART RITE</button>
+          <button class="btn ghost" id="btnPMenu">THE MENU</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="ov" id="result" aria-label="Rite report" aria-hidden="true">
+      <div class="card">
+        <div class="eyebrow">THE CIRCLE BREAKS</div>
+        <h2 class="big sm">NO CANDLES LEFT</h2>
+        <p class="lede" id="rLede">The dark took its names back.</p>
+        <div class="rows">
+          <div class="row hi">
+            <span>SCORE</span><span class="dots"></span><b id="rScore">0</b>
+          </div>
+          <div class="row">
+            <span>RITE REACHED</span><span class="dots"></span
+            ><b id="rRite">I</b>
+          </div>
+          <div class="row">
+            <span>VISITORS UNMADE</span><span class="dots"></span
+            ><b id="rUnmade">0</b>
+          </div>
+          <div class="row">
+            <span>LONGEST CHAIN</span><span class="dots"></span
+            ><b id="rChain">×0</b>
+          </div>
+          <div class="row">
+            <span>BEST · THIS RITE</span><span class="dots"></span
+            ><b id="rBest">0</b>
+          </div>
+        </div>
+        <div class="record" id="rRecord" hidden>NEW RITE RECORD</div>
+        <div class="acts">
+          <button class="btn solid" id="btnAgain">
+            DRAW AGAIN <kbd>R</kbd>
+          </button>
+          <button class="btn ghost" id="btnRMenu">THE MENU</button>
+        </div>
+      </div>
+    </section>
+
+    <noscript
+      ><div class="ns">
+        <b>JavaScript is required.</b> The circle is drawn, the candle is lit,
+        and none of it can happen without it.
+      </div></noscript
+    >
+
+    <script src="hexwright.js"></script>
+  </body>
+</html>

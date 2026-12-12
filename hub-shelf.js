@@ -164,5 +164,5 @@ for (var ai = 0; ai < FAQ.length; ai++) {
 }
 $("acc").innerHTML = ah;
 var tickerText =
-  "<span>CERTIFIED SLOP <em>◆</em> SEVEN CANS IN STOCK <em>◆</em> NO THOUGHTS, JUST LOOPS <em>◆</em> SOURCE AVAILABLE <em>◆</em> ZERO TRACKING <em>◆</em> MAY CONTAIN TRACES OF TASTE <em>◆</em> ONE MORE GO <em>◆</em> </span>";
+  "<span>CERTIFIED SLOP <em>◆</em> EIGHT CANS IN STOCK <em>◆</em> NO THOUGHTS, JUST LOOPS <em>◆</em> SOURCE AVAILABLE <em>◆</em> ZERO TRACKING <em>◆</em> MAY CONTAIN TRACES OF TASTE <em>◆</em> ONE MORE GO <em>◆</em> </span>";
 $("ttrack").innerHTML = tickerText + tickerText;
