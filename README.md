@@ -4,10 +4,10 @@
 
 A tiny arcade of browser games generated end to end by a language model, plus one
 page to hold them. No build step, no dependencies, no bundler, no tracking, no
-accounts. Every game is a plain HTML page that keeps its styles and scripts
-beside it as `<name>.css` / `<name>.js`. The hub does the same: `index.html`
-loads its scripts as an ordered stack of small `hub-*.js` files — core,
-catalogue, preview engine, one preview per can, shelf and UI.
+accounts. Every game is a plain HTML trio in `games/` that keeps its styles and
+scripts beside it as `<name>.css` / `<name>.js`. The hub keeps its scripts in
+`hub/`: `index.html` loads them as an ordered stack of small `hub-*.js` files —
+core, catalogue, preview engine, one preview per can, shelf and UI.
 
 **[Live shelf →](https://demerest.github.io/single-page-slop/)** _(update after enabling Pages)_
 
@@ -17,16 +17,16 @@ catalogue, preview engine, one preview per can, shelf and UI.
 
 Open `index.html` in any browser. That's it — it works from `file://` too.
 
-| Can              | File                | What it is                                                                                                                                                                                                                             |
-| ---------------- | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **SKYWARD**      | `skyward.html`      | One-tap isometric tower stacker. Perfect chains widen the tower back, six biomes, prism rush, endless altitude.                                                                                                                        |
-| **INKFALL**      | `inkfall.html`      | Risograph bullet-hell. 12 waves, 3 bosses, 11 upgrades, graze-to-bomb, and it exports your finished run as a PNG.                                                                                                                      |
-| **UNDERCROFT**   | `undercroft.html`   | Medieval procedural-labyrinth roguelite. Your torch is both lantern and hourglass, every depth is dug anew, relics hide in the dead ends — and something down there counts your steps.                                                 |
-| **VIA DOLOROSA** | `via-dolorosa.html` | Precision platformer. Twelve chambers of iron teeth, dash and wall-jumps, death in a third of a second — and every death stays painted on the stone.                                                                                   |
-| **CHEZ WOBBLE**  | `chez-wobble.html`  | Balance-physics service sim. One tray, eight courses, a live goose. Walk fast and it wobbles; crawl and the soup gets cold.                                                                                                            |
-| **TRACEWORK**    | `tracework.html`    | Seeded layout puzzle. A fabricated tray of copper tiles where every touching edge must match — route the nets, clear the tray, then blame the seed.                                                                                    |
-| **REEL SLOP**    | `reel-slop.html`    | One-button tension fishing inside the vat. Charge the cast into one of three depth bands, set the hook the instant it bites, then hold-and-release through the fish's runs — and haul in one of 34 things that should not bite.        |
-| **HEXWRIGHT**    | `hexwright.html`    | Occult draw-to-banish. The dead crawl out of the dark toward your candle circle, each wearing its true name — trace the sigil seal to seal in one unbroken stroke to unmake it, or the name resists and the candles go out one by one. |
+| Can              | File                      | What it is                                                                                                                                                                                                                             |
+| ---------------- | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **SKYWARD**      | `games/skyward.html`      | One-tap isometric tower stacker. Perfect chains widen the tower back, six biomes, prism rush, endless altitude.                                                                                                                        |
+| **INKFALL**      | `games/inkfall.html`      | Risograph bullet-hell. 12 waves, 3 bosses, 11 upgrades, graze-to-bomb, and it exports your finished run as a PNG.                                                                                                                      |
+| **UNDERCROFT**   | `games/undercroft.html`   | Medieval procedural-labyrinth roguelite. Your torch is both lantern and hourglass, every depth is dug anew, relics hide in the dead ends — and something down there counts your steps.                                                 |
+| **VIA DOLOROSA** | `games/via-dolorosa.html` | Precision platformer. Twelve chambers of iron teeth, dash and wall-jumps, death in a third of a second — and every death stays painted on the stone.                                                                                   |
+| **CHEZ WOBBLE**  | `games/chez-wobble.html`  | Balance-physics service sim. One tray, eight courses, a live goose. Walk fast and it wobbles; crawl and the soup gets cold.                                                                                                            |
+| **TRACEWORK**    | `games/tracework.html`    | Seeded layout puzzle. A fabricated tray of copper tiles where every touching edge must match — route the nets, clear the tray, then blame the seed.                                                                                    |
+| **REEL SLOP**    | `games/reel-slop.html`    | One-button tension fishing inside the vat. Charge the cast into one of three depth bands, set the hook the instant it bites, then hold-and-release through the fish's runs — and haul in one of 34 things that should not bite.        |
+| **HEXWRIGHT**    | `games/hexwright.html`    | Occult draw-to-banish. The dead crawl out of the dark toward your candle circle, each wearing its true name — trace the sigil seal to seal in one unbroken stroke to unmake it, or the name resists and the candles go out one by one. |
 
 Every game keeps a personal best per difficulty (and a mute preference) in
 `localStorage`.
@@ -47,39 +47,28 @@ Every game keeps a personal best per difficulty (and a mute preference) in
 ## Files
 
 ```
-index.html        the shelf (hub page)
-styles.css        hub styles
-hub-core.js       hub scripts: shared helpers + interface sound
-hub-catalog.js    hub scripts: game catalogue, vat flavours, FAQ
-hub-preview-engine.js  hub scripts: preview registry + scene loop
-hub-preview-*.js       hub scripts: one live tile preview per can
-hub-shelf.js      hub scripts: shelf rendering + SLOP API
-hub-ui.js         hub scripts: main loop, interactions, boot
-skyward.html      game 01
-skyward.css       skyward styles
-skyward.js        skyward scripts
-inkfall.html      game 02
-inkfall.css       inkfall styles
-inkfall.js        inkfall scripts
-undercroft.html   game 03
-undercroft.css    undercroft styles
-undercroft.js     undercroft scripts
-via-dolorosa.html game 04
-via-dolorosa.css  via-dolorosa styles
-via-dolorosa.js   via-dolorosa scripts
-chez-wobble.html  game 05
-chez-wobble.css   chez-wobble styles
-chez-wobble.js    chez-wobble scripts
-tracework.html    game 06
-tracework.css     tracework styles
-tracework.js      tracework scripts
-reel-slop.html    game 07
-reel-slop.css     reel-slop styles
-reel-slop.js      reel-slop scripts
-hexwright.html    game 08
-hexwright.css     hexwright styles
-hexwright.js      hexwright scripts
-README.md         you are here
+index.html            the shelf (hub page)
+README.md             you are here
+GAME-GUIDE.md         AI brief for making a new can
+
+hub/
+  styles.css          hub styles
+  hub-core.js         hub scripts: shared helpers + interface sound
+  hub-catalog.js      hub scripts: game catalogue, vat flavours, FAQ
+  hub-preview-engine.js  hub scripts: preview registry + scene loop
+  hub-preview-*.js       hub scripts: one live tile preview per can
+  hub-shelf.js        hub scripts: shelf rendering + SLOP API
+  hub-ui.js           hub scripts: main loop, interactions, boot
+
+games/
+  skyward.html/.css/.js      game 01
+  inkfall.html/.css/.js      game 02
+  undercroft.html/.css/.js   game 03
+  via-dolorosa.html/.css/.js game 04
+  chez-wobble.html/.css/.js  game 05
+  tracework.html/.css/.js    game 06
+  reel-slop.html/.css/.js    game 07
+  hexwright.html/.css/.js    game 08
 ```
 
 ---
@@ -89,14 +78,14 @@ README.md         you are here
 > Full step-by-step brief — design bar, differentiation rule, preview
 > contract, verification checklist: [GAME-GUIDE.md](GAME-GUIDE.md)
 
-The hub is data-driven. Drop the new file next to `index.html`, then push one
-object onto the `GAMES` array near the top of `hub-catalog.js`:
+The hub is data-driven. Drop the new trio into `games/`, then push one
+object onto the `GAMES` array near the top of `hub/hub-catalog.js`:
 
 ```js
 GAMES.push({
   id: "snake-oil",
   title: "SNAKE OIL",
-  href: "snake-oil.html",
+  href: "games/snake-oil.html",
   preview: "none", // a registered preview id, or "none" → fallback label
   key: "9", // keyboard shortcut on the hub (1–8 taken)
   badge: "NEW BATCH",
@@ -112,10 +101,10 @@ GAMES.push({
 ```
 
 The tile, footer link, product counter, keyboard shortcut and random dispenser all
-update from that one array. For a live tile preview, add `hub-preview-<id>.js`
-beside it (`registerPreview("<id>", { init, draw })` — same contract as the
-other tiles) plus its `<script>` tag in `index.html`. The `FERMENTING` and
-`FAQ` arrays live in `hub-catalog.js` too.
+update from that one array. For a live tile preview, add `hub/hub-preview-<id>.js`
+(`registerPreview("<id>", { init, draw })` — same contract as the other
+tiles) plus its `<script>` tag in `index.html`. The `FERMENTING` and `FAQ`
+arrays live in `hub/hub-catalog.js` too.
 
 **Not finished yet?** Put it in the `FERMENTING` array instead — it renders as a
 "still in the vat" card with a progress bar:

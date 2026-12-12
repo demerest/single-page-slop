@@ -9,7 +9,7 @@ var GAMES = [
   {
     id: "skyward",
     title: "SKYWARD",
-    href: "skyward.html",
+    href: "games/skyward.html",
     preview: "skyward",
     key: "1",
     kind: "ONE-TAP · ISOMETRIC · ENDLESS",
@@ -25,7 +25,7 @@ var GAMES = [
   {
     id: "inkfall",
     title: "INKFALL",
-    href: "inkfall.html",
+    href: "games/inkfall.html",
     preview: "inkfall",
     key: "2",
     kind: "RISOGRAPH · BULLET-HELL · 12 WAVES",
@@ -41,7 +41,7 @@ var GAMES = [
   {
     id: "undercroft",
     title: "UNDERCROFT",
-    href: "undercroft.html",
+    href: "games/undercroft.html",
     preview: "undercroft",
     key: "3",
     kind: "MEDIEVAL · PROCEDURAL LABYRINTH · ROGUELITE",
@@ -57,7 +57,7 @@ var GAMES = [
   {
     id: "via-dolorosa",
     title: "VIA DOLOROSA",
-    href: "via-dolorosa.html",
+    href: "games/via-dolorosa.html",
     preview: "via",
     key: "4",
     kind: "PRECISION PLATFORMER · 12 STATIONS · INSTANT RESPAWN",
@@ -73,7 +73,7 @@ var GAMES = [
   {
     id: "chez-wobble",
     title: "CHEZ WOBBLE",
-    href: "chez-wobble.html",
+    href: "games/chez-wobble.html",
     preview: "wobble",
     key: "5",
     kind: "BALANCE PHYSICS · 6 COURSES · ONE TRAY",
@@ -89,7 +89,7 @@ var GAMES = [
   {
     id: "tracework",
     title: "TRACEWORK",
-    href: "tracework.html",
+    href: "games/tracework.html",
     preview: "tracework",
     key: "6",
     kind: "SEEDED RNG · LAYOUT PUZZLE · EDGE MATCHING",
@@ -105,7 +105,7 @@ var GAMES = [
   {
     id: "reel-slop",
     title: "REEL SLOP",
-    href: "reel-slop.html",
+    href: "games/reel-slop.html",
     preview: "reel-slop",
     key: "7",
     badge: "FRESH CATCH",
@@ -121,7 +121,7 @@ var GAMES = [
   {
     id: "hexwright",
     title: "HEXWRIGHT",
-    href: "hexwright.html",
+    href: "games/hexwright.html",
     preview: "hexwright",
     key: "8",
     badge: "FRESH RITE",
@@ -180,7 +180,7 @@ var FAQ = [
   },
   {
     q: "How do I add a game to the shelf?",
-    a: 'Two calls, and the tile, footer link, source link, product count, keyboard shortcut and random dispenser all update themselves. Register a preview first if you want one, then add the game.<pre><i>// 1. optional: a live preview, same contract as every other tile</i>\nSLOP.registerPreview(<b>"snake-oil"</b>, {\n  init: function(s){ <i>// runs on create AND on every resize</i>\n    s.state = { t: 0 };      <i>// s.ctx, s.w, s.h are ready</i>\n  },\n  draw: function(s, dt){    <i>// one frame, only while visible</i>\n    s.ctx.fillStyle = <b>"#10160a"</b>;\n    s.ctx.fillRect(0, 0, s.w, s.h);\n  }\n});\n\n<i>// 2. the can itself</i>\nSLOP.addGame({\n  id: <b>"snake-oil"</b>, title: <b>"SNAKE OIL"</b>, href: <b>"snake-oil.html"</b>,\n  preview: <b>"snake-oil"</b>, key: <b>"8"</b>, badge: <b>"NEW BATCH"</b>,\n  kind: <b>"ARCADE · ONE BUTTON"</b>,\n  line: <b>"One sentence that sells the whole thing."</b>,\n  acc: <b>"#ffb020"</b>, acc2: <b>"#ff2d6f"</b>, shadow: <b>"rgba(255,176,32,.22)"</b>,\n  flav: [<b>"#ffb020"</b>,<b>"#ff2d6f"</b>,<b>"#2de1ff"</b>,<b>"#b8ff2e"</b>],\n  stats: { DOPAMINE: 70, SKILL: 55, REGRET: 80 },\n  meta: [<b>"1 BUTTON"</b>,<b>"~2 MIN RUNS"</b>]\n});</pre>Omit <code>preview</code> (or point it at an unregistered id) and the tile falls back to the built-in <code>none</code> label. Registered ids: <code>skyward</code>, <code>inkfall</code>, <code>undercroft</code>, <code>via</code>, <code>wobble</code>, <code>tracework</code>, <code>reel-slop</code>, <code>hexwright</code>, <code>vat</code>, <code>none</code>. Odd product counts automatically promote the newest can to a full-width feature tile, so the grid never leaves a hole.',
+    a: 'Two calls, and the tile, footer link, source link, product count, keyboard shortcut and random dispenser all update themselves. Register a preview first if you want one, then add the game.<pre><i>// 1. optional: a live preview, same contract as every other tile</i>\nSLOP.registerPreview(<b>"snake-oil"</b>, {\n  init: function(s){ <i>// runs on create AND on every resize</i>\n    s.state = { t: 0 };      <i>// s.ctx, s.w, s.h are ready</i>\n  },\n  draw: function(s, dt){    <i>// one frame, only while visible</i>\n    s.ctx.fillStyle = <b>"#10160a"</b>;\n    s.ctx.fillRect(0, 0, s.w, s.h);\n  }\n});\n\n<i>// 2. the can itself</i>\nSLOP.addGame({\n  id: <b>"snake-oil"</b>, title: <b>"SNAKE OIL"</b>, href: <b>"games/snake-oil.html"</b>,\n  preview: <b>"snake-oil"</b>, key: <b>"8"</b>, badge: <b>"NEW BATCH"</b>,\n  kind: <b>"ARCADE · ONE BUTTON"</b>,\n  line: <b>"One sentence that sells the whole thing."</b>,\n  acc: <b>"#ffb020"</b>, acc2: <b>"#ff2d6f"</b>, shadow: <b>"rgba(255,176,32,.22)"</b>,\n  flav: [<b>"#ffb020"</b>,<b>"#ff2d6f"</b>,<b>"#2de1ff"</b>,<b>"#b8ff2e"</b>],\n  stats: { DOPAMINE: 70, SKILL: 55, REGRET: 80 },\n  meta: [<b>"1 BUTTON"</b>,<b>"~2 MIN RUNS"</b>]\n});</pre>Omit <code>preview</code> (or point it at an unregistered id) and the tile falls back to the built-in <code>none</code> label. Registered ids: <code>skyward</code>, <code>inkfall</code>, <code>undercroft</code>, <code>via</code>, <code>wobble</code>, <code>tracework</code>, <code>reel-slop</code>, <code>hexwright</code>, <code>vat</code>, <code>none</code>. Odd product counts automatically promote the newest can to a full-width feature tile, so the grid never leaves a hole.',
   },
   {
     q: "Are you tracking me?",
@@ -192,6 +192,6 @@ var FAQ = [
   },
   {
     q: "A game will not open. What now?",
-    a: "Links are plain relative paths, so each file must sit beside <code>index.html</code> with the exact lowercase name — <code>skyward.html</code>, <code>inkfall.html</code>, <code>undercroft.html</code>, <code>via-dolorosa.html</code>, <code>chez-wobble.html</code>, <code>tracework.html</code>, <code>reel-slop.html</code>, <code>hexwright.html</code>. On GitHub Pages, wait a minute after pushing and hard-refresh. Fonts come from a CDN, so offline the type falls back but the games still run.",
+    a: "Links are plain relative paths, so each trio must sit in <code>games/</code> with the exact lowercase name — <code>games/skyward.html</code>, <code>games/inkfall.html</code>, <code>games/undercroft.html</code>, <code>games/via-dolorosa.html</code>, <code>games/chez-wobble.html</code>, <code>games/tracework.html</code>, <code>games/reel-slop.html</code>, <code>games/hexwright.html</code>. On GitHub Pages, wait a minute after pushing and hard-refresh. Fonts come from a CDN, so offline the type falls back but the games still run.",
   },
 ];

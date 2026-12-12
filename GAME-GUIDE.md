@@ -4,41 +4,42 @@
 > self-contained trio (`<id>.html` / `.css` / `.js`), give it a live tile
 > preview, and wire it into the shelf. Read this before writing any code.
 
-The shelf today: six cans — SKYWARD, INKFALL, UNDERCROFT, VIA DOLOROSA,
-CHEZ WOBBLE, TRACEWORK — plus one hub page (`index.html`) that loads its
-scripts as an ordered stack of small `hub-*.js` files. No build step, no
-dependencies, no bundler, no tracking. Everything must keep working from
-`file://`.
+The shelf today: every can listed in README.md's play table, plus one hub
+page (`index.html`) that loads its scripts as an ordered stack of small
+`hub/hub-*.js` files. No build step, no dependencies, no bundler, no
+tracking. Everything must keep working from `file://`.
 
 ---
 
 ## 1. The differentiation rule (read this first)
 
-**A new game must be visually AND mechanically different from all six
-existing cans, unless the user explicitly states otherwise.**
+**A new game must be visually AND mechanically different from every
+existing can, unless the user explicitly states otherwise.**
 
 "Visually different" and "mechanically different" are both required — a
 reskinned stacker is not a new game, and a new palette on the same core verb
 is not a new game. Before starting, write down in one sentence what the new
-can does that none of the six do, and what it looks like that none of the six
-look like. If you cannot answer both, pick a different direction.
+can does that none of the existing cans do, and what it looks like that none
+of them look like. If you cannot answer both, pick a different direction.
 
 ### What already exists — do not repeat
 
-| Can              | Core verb (mechanic)                                    | Input                                | Visual identity                                                   |
-| ---------------- | ------------------------------------------------------- | ------------------------------------ | ----------------------------------------------------------------- |
-| **SKYWARD**      | One-tap tower stacking, perfect chains                  | 1 button (`Space`/click)             | Neon isometric slabs, aurora sky, synth gradients                 |
-| **INKFALL**      | Bullet-hell dodging, graze-to-bomb, wave upgrades       | Mouse + `Space`                      | Risograph print shop: paper grain, ink blobs, halftone            |
-| **UNDERCROFT**   | Torch-lit procedural labyrinth roguelite                | `WASD`/arrows/tap                    | Medieval dark: torch falloff, fog, candlelight, stone             |
-| **VIA DOLOROSA** | Precision platformer, instant respawn, death memory     | `A` `D` + `Space` jump, `Shift` dash | Iron chambers, blood murals, red/lime on dark stone               |
-| **CHEZ WOBBLE**  | Balance-physics service sim, tray stacking under wobble | 2 keys (`A` `D`) + hold to steady    | Cartoon restaurant, teal/coral, slapstick physics                 |
-| **TRACEWORK**    | Seeded tile-laying puzzle, edge matching                | Mouse: pick/place, `R` rotate        | Fabricated copper PCB tray, gold/cyan traces, pick-and-place head |
+| Can              | Core verb (mechanic)                                    | Input                                          | Visual identity                                                   |
+| ---------------- | ------------------------------------------------------- | ---------------------------------------------- | ----------------------------------------------------------------- |
+| **SKYWARD**      | One-tap tower stacking, perfect chains                  | 1 button (`Space`/click)                       | Neon isometric slabs, aurora sky, synth gradients                 |
+| **INKFALL**      | Bullet-hell dodging, graze-to-bomb, wave upgrades       | Mouse + `Space`                                | Risograph print shop: paper grain, ink blobs, halftone            |
+| **UNDERCROFT**   | Torch-lit procedural labyrinth roguelite                | `WASD`/arrows/tap                              | Medieval dark: torch falloff, fog, candlelight, stone             |
+| **VIA DOLOROSA** | Precision platformer, instant respawn, death memory     | `A` `D` + `Space` jump, `Shift` dash           | Iron chambers, blood murals, red/lime on dark stone               |
+| **CHEZ WOBBLE**  | Balance-physics service sim, tray stacking under wobble | 2 keys (`A` `D`) + hold to steady              | Cartoon restaurant, teal/coral, slapstick physics                 |
+| **TRACEWORK**    | Seeded tile-laying puzzle, edge matching                | Mouse: pick/place, `R` rotate                  | Fabricated copper PCB tray, gold/cyan traces, pick-and-place head |
+| **REEL SLOP**    | One-button tension fishing: charge-cast, hook-set, reel | Hold to charge · release to cast · tap on bite | Underwater vat: depth bands, line tension, murky teal             |
+| **HEXWRIGHT**    | Draw-to-banish: trace sigil seals in one stroke         | Drag to trace a sigil · tap to mark visitors   | Occult candlelit dark: sigils, true names, candle glow            |
 
 Untouched territory includes (non-exhaustive): rhythm, typing, card/deduction,
 drawing, physics construction, tower defense, typing, idle/management,
 word games, stealth, fishing, cooking-time, light/pen-and-paper… The point is
 not the list — it is that the new can must occupy a cell of the design space
-the six do not cover.
+the existing cans do not cover.
 
 ### Practical differentiation checklist
 
@@ -54,9 +55,9 @@ the six do not cover.
 
 ## 2. Hard constraints
 
-1. **One game = three files** beside `index.html`, exact lowercase names:
-   `<id>.html`, `<id>.css`, `<id>.js`. No subfolders, no assets directory
-   unless the user asks for one.
+1. **One game = three files** inside `games/`, exact lowercase names:
+   `games/<id>.html`, `games/<id>.css`, `games/<id>.js`. No per-game
+   subfolders, no assets directory unless the user asks for one.
 2. **Classic scripts only.** No ES modules (`file://` blocks them), no
    bundler, no npm dependencies, no build step. `"use strict";` at the top of
    every JS file.
@@ -108,11 +109,14 @@ One paragraph covering: genre + core verb, input scheme, run structure
 (length, difficulty, scoring, failure), art direction + palette (4 colors
 minimum for the tile strip), and the one-sentence pitch that will become the
 catalogue `line`. Check it against §1 — mechanically and visually distinct
-from all six.
+from every existing can.
 
 ### Step 2 — Build the game trio
 
-`<id>.html` skeleton (mirrors `tracework.html`):
+The three files live in `games/` and reference each other relatively
+(`games/<id>.html` → `games/<id>.css` / `games/<id>.js`), so the skeleton
+below is unchanged from the root-level era. `<id>.html` skeleton (mirrors
+`games/tracework.html`):
 
 ```html
 <!doctype html>
@@ -142,7 +146,7 @@ from all six.
 
 ### Step 3 — Live tile preview (optional but expected)
 
-Create `hub-preview-<id>.js` beside `index.html`:
+Create `hub/hub-preview-<id>.js` (hub scripts live in `hub/`):
 
 ```js
 /* ADDICTIVE AI SLOP — hub: live tile preview for <ID>.
@@ -177,26 +181,26 @@ Contract notes:
   maths/aesthetic language, small. It is not a screenshot.
 
 Then add its `<script>` tag in `index.html` **after the other
-`hub-preview-*.js` tags and before `hub-shelf.js`**:
+`hub/hub-preview-*.js` tags and before `hub/hub-shelf.js`**:
 
 ```html
-<script src="hub-preview-<id>.js"></script>
+<script src="hub/hub-preview-<id>.js"></script>
 ```
 
 Order matters: previews must exist before the shelf renders them.
 
 ### Step 4 — Add the catalogue entry
 
-In `hub-catalog.js`, push one object onto `GAMES` (or append it to the
+In `hub/hub-catalog.js`, push one object onto `GAMES` (or append it to the
 literal):
 
 ```js
 {
   id: "snake-oil",              // unique slug; matches href and preview id
   title: "SNAKE OIL",           // display name, uppercase
-  href: "snake-oil.html",       // exact lowercase filename beside index.html
+  href: "games/snake-oil.html", // exact lowercase filename inside games/
   preview: "snake-oil",         // registered preview id, or "none"
-  key: "7",                     // hub shortcut digit — next free after "6"
+  key: "9",                     // hub shortcut digit — next free one
   badge: "NEW BATCH",           // short marketing tag on the tile
   kind: "ARCADE · ONE BUTTON",  // uppercase, " · " separated
   line: "One sentence that sells the whole thing.",
@@ -225,17 +229,17 @@ Four places, keep the tables honest:
 
 1. **Play table** — add a row: `| **NAME** | \`name.html\` | one-liner |`.
 2. **Controls table** — add a column with move/act, special, pause/restart/mute.
-3. **Files section** — add the three game files (and `hub-preview-<id>.js`
-   among the hub scripts if you added one).
+3. **Files section** — add the three game files under `games/` (and
+   `hub/hub-preview-<id>.js` among the hub scripts if you added one).
 4. **Storage table** — add the new `localStorage` keys and what they hold.
 
 ### Step 6 — Verify
 
-- `node --check` on `<id>.js` and `hub-preview-<id>.js`.
+- `node --check` on `games/<id>.js` and `hub/hub-preview-<id>.js`.
 - Headless Chrome (`--dump-dom`, `--enable-logging=stderr`) on `index.html`:
   assert the tile count grew, the new canvas exists, footer gained a link,
   and stderr contains no `CONSOLE`/`Uncaught`/`Failed` lines.
-- Load `<id>.html` itself the same way and play-test by hand: menu → play →
+- Load `games/<id>.html` itself the same way and play-test by hand: menu → play →
   die/restart → pause → mute → reload (best persisted).
 
 ### Step 7 — Format, commit, push
@@ -248,17 +252,17 @@ catalogue entry; README updated") and push.
 
 ## 4. Checklist
 
-- [ ] Mechanically distinct from all six cans (different core verb)
-- [ ] Visually distinct from all six cans (different palette + renderer style)
+- [ ] Mechanically distinct from every existing can (different core verb)
+- [ ] Visually distinct from every existing can (different palette + renderer style)
 - [ ] Unless the user explicitly waived §1
-- [ ] `<id>.html` / `.css` / `.js` beside `index.html`, lowercase, no deps
+- [ ] `games/<id>.html` / `.css` / `.js`, lowercase, no deps
 - [ ] Works from `file://` and offline; no ES modules
 - [ ] Procedural WebAudio only; `M` mutes; mute persisted
 - [ ] `P` / `R` / `M` work; personal best per difficulty persisted
 - [ ] Input is ergonomic (hold-to-sweep, short drags, touch-reachable)
 - [ ] Effects are thematic and varied; key events feel impactful
-- [ ] `hub-preview-<id>.js` registered + `<script>` tag before `hub-shelf.js`
-- [ ] `GAMES` entry in `hub-catalog.js` with a free `key` digit
+- [ ] `hub/hub-preview-<id>.js` registered + `<script>` tag before `hub/hub-shelf.js`
+- [ ] `GAMES` entry in `hub/hub-catalog.js` with a free `key` digit
 - [ ] README: play table, controls table, files, storage table updated
 - [ ] `node --check` clean; headless Chrome load clean (no console errors)
 - [ ] Prettier-formatted; committed and pushed
